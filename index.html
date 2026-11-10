@@ -1,647 +1,486 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tiny Bat Games | Indie Game Developer</title>
-    <meta name="description" content="Tiny Bat Games — indie game developer crafting mobile simulators and high-speed arcade experiences.">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --primary-color: #00aaff;
-            --accent-color: #7b5cff;
-            --bg-color: #010110;
-            --card-bg: #0a0a2a;
-            --text-main: #e0e0ff;
-            --text-dim: #a0a0cc;
-            --glow-color: rgba(0, 170, 255, 0.5);
-        }
-
-        * { box-sizing: border-box; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Rajdhani', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        h1, h2, h3, .nav-logo, .btn {
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        /* --- Animated Starfield Background --- */
-        #stars {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            pointer-events: none;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background:
-                radial-gradient(circle at 20% 15%, rgba(0, 170, 255, 0.15), transparent 40%),
-                radial-gradient(circle at 80% 80%, rgba(123, 92, 255, 0.12), transparent 45%);
-        }
-
-        /* --- Navbar --- */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 40px;
-            background: rgba(1, 1, 16, 0.72);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(0, 170, 255, 0.18);
-        }
-
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            color: var(--text-main);
-            text-decoration: none;
-            text-transform: uppercase;
-        }
-
-        .nav-logo img { width: 34px; height: 34px; background: transparent !important; }
-
-        .nav-links { display: flex; gap: 30px; }
-
-        .nav-links a {
-            color: var(--text-dim);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.05rem;
-            letter-spacing: 0.5px;
-            transition: color 0.25s;
-        }
-
-        .nav-links a:hover { color: var(--primary-color); }
-
-        /* --- Hero --- */
-        .hero {
-            min-height: calc(100vh - 68px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 60px 20px;
-            position: relative;
-        }
-
-        .hero-logo {
-            width: 150px;
-            height: auto;
-            margin-bottom: 30px;
-            background: transparent !important;
-            filter: drop-shadow(0 0 25px var(--glow-color));
-            animation: float 3.5s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-14px); }
-        }
-
-        .hero .eyebrow {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: var(--primary-color);
-            margin: 0 0 14px;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.6rem, 7vw, 5rem);
-            margin: 0;
-            font-weight: 900;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            line-height: 1.05;
-            background: linear-gradient(120deg, #ffffff 0%, var(--primary-color) 55%, var(--accent-color) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 40px var(--glow-color);
-        }
-
-        .hero .tagline {
-            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-            color: var(--text-dim);
-            max-width: 680px;
-            margin: 26px auto 0;
-            line-height: 1.6;
-            font-weight: 500;
-        }
-
-        .hero-cta {
-            display: flex;
-            gap: 18px;
-            margin-top: 42px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 15px 30px;
-            border-radius: 14px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: var(--primary-color);
-            color: #010110;
-            border: 2px solid var(--primary-color);
-            box-shadow: 0 0 25px var(--glow-color);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 35px var(--primary-color);
-        }
-
-        .btn-ghost {
-            background: transparent;
-            color: var(--primary-color);
-            border: 2px solid var(--primary-color);
-        }
-
-        .btn-ghost:hover {
-            background: var(--primary-color);
-            color: #010110;
-            box-shadow: 0 0 20px var(--glow-color);
-        }
-
-        .scroll-hint {
-            position: absolute;
-            bottom: 26px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: var(--text-dim);
-            font-size: 1.4rem;
-            animation: bounce 2s infinite;
-            opacity: 0.7;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(8px); }
-        }
-
-        /* --- Section Base --- */
-        section.block {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 90px 40px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: clamp(1.8rem, 4vw, 2.8rem);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--primary-color);
-            text-shadow: 0 0 10px var(--glow-color);
-            margin: 0 0 14px;
-        }
-
-        .section-sub {
-            text-align: center;
-            color: var(--text-dim);
-            max-width: 640px;
-            margin: 0 auto 60px;
-            font-size: 1.15rem;
-            line-height: 1.6;
-        }
-
-        /* --- About --- */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .about-text p {
-            color: var(--text-dim);
-            font-size: 1.2rem;
-            line-height: 1.8;
-            margin: 0 0 20px;
-        }
-
-        .about-text strong { color: var(--text-main); }
-
-        .stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .stat-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(0, 170, 255, 0.2);
-            border-radius: 18px;
-            padding: 28px 20px;
-            text-align: center;
-        }
-
-        .stat-card .num {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            display: block;
-        }
-
-        .stat-card .label {
-            color: var(--text-dim);
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 6px;
-        }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-            margin-top: 50px;
-        }
-
-        .skill-tag {
-            background: rgba(0, 170, 255, 0.08);
-            border: 1px solid rgba(0, 170, 255, 0.3);
-            color: var(--text-main);
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 1rem;
-            letter-spacing: 0.5px;
-        }
-
-        /* --- Games Grid --- */
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .game-card {
-            background: var(--card-bg);
-            border-radius: 22px;
-            padding: 30px;
-            text-align: center;
-            border: 2px solid #1a1a3a;
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .game-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: conic-gradient(transparent, var(--glow-color), transparent);
-            animation: rotate 4s linear infinite;
-            opacity: 0;
-            transition: opacity 0.5s;
-        }
-
-        .game-card:hover::before { opacity: 1; }
-
-        .game-card > * { position: relative; z-index: 1; }
-
-        .game-card:hover {
-            transform: translateY(-12px) scale(1.02);
-            border-color: var(--primary-color);
-            box-shadow: 0 20px 40px rgba(0, 170, 255, 0.2);
-        }
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .game-icon {
-            width: 100px;
-            height: 100px;
-            border-radius: 22px;
-            margin: 0 auto 20px;
-            background: transparent !important;
-            object-fit: cover;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.5);
-            transition: transform 0.3s;
-        }
-
-        .game-card:hover .game-icon { transform: scale(1.08); }
-
-        .game-card h3 {
-            margin: 12px 0;
-            font-size: 1.35rem;
-            color: var(--primary-color);
-        }
-
-        .game-card p {
-            color: var(--text-dim);
-            font-size: 1.05rem;
-            line-height: 1.6;
-            margin-bottom: 26px;
-            flex-grow: 1;
-        }
-
-        .btn-play {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background-color: transparent;
-            color: var(--primary-color);
-            padding: 13px 20px;
-            text-decoration: none;
-            font-weight: 600;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.85rem;
-            border-radius: 14px;
-            transition: all 0.3s;
-            border: 2px solid var(--primary-color);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .btn-play:hover {
-            background-color: var(--primary-color);
-            color: #010110;
-            box-shadow: 0 0 20px var(--glow-color);
-        }
-
-        /* --- Contact --- */
-        .contact {
-            text-align: center;
-        }
-
-        .contact .btn { margin-top: 10px; }
-
-        /* --- Footer --- */
-        footer {
-            background: #050515;
-            padding: 50px 20px;
-            text-align: center;
-            border-top: 1px solid #1a1a3a;
-        }
-
-        .social-links { margin-bottom: 24px; }
-
-        .social-links a {
-            color: var(--text-dim);
-            font-size: 1.8rem;
-            margin: 0 16px;
-            transition: color 0.3s, text-shadow 0.3s;
-        }
-
-        .social-links a:hover {
-            color: var(--primary-color);
-            text-shadow: 0 0 10px var(--glow-color);
-        }
-
-        .copyright {
-            color: #404066;
-            font-size: 0.9rem;
-        }
-
-        /* --- Reveal on scroll --- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* --- Responsive --- */
-        @media (max-width: 820px) {
-            .about-grid { grid-template-columns: 1fr; gap: 36px; }
-        }
-
-        @media (max-width: 768px) {
-            nav { padding: 14px 20px; }
-            .nav-links { display: none; }
-            section.block { padding: 70px 22px; }
-            .hero-logo { width: 120px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lootruna: Co-op RPG | Tiny Bat Games</title>
+  <meta name="description" content="Lootruna: Co-op RPG — team up with friends, raid dragons, explore frozen passes and scorched deserts, and chase legendary loot. Free on Android and iOS.">
+  <meta name="theme-color" content="#14100c">
+  <link rel="canonical" href="https://tinybatgames.com/">
+  <link rel="icon" type="image/png" href="assets/lootruna/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/lootruna/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tiny Bat Games">
+  <meta property="og:title" content="Lootruna: Co-op RPG">
+  <meta property="og:description" content="Gather your party, slay dragons and chase legendary loot. Free on Android and iOS.">
+  <meta property="og:url" content="https://tinybatgames.com/">
+  <meta property="og:image" content="https://tinybatgames.com/assets/lootruna/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" as="image" href="assets/lootruna/img/hero_poster.webp" media="(min-width: 768px)">
+  <link rel="preload" as="image" href="assets/lootruna/img/hero_poster_mobile.webp" media="(max-width: 767px)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/site.css?v=2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Lootruna: Co-op RPG",
+    "url": "https://tinybatgames.com/",
+    "image": "https://tinybatgames.com/assets/lootruna/img/og.jpg",
+    "genre": ["RPG", "Action RPG", "Co-op"],
+    "playMode": ["MultiPlayer", "CoOp", "SinglePlayer"],
+    "gamePlatform": ["Android", "iOS"],
+    "author": { "@type": "Organization", "name": "Tiny Bat Games", "url": "https://tinybatgames.com/" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <style>
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; min-height: 100vh; min-height: 100svh;
+      display: flex; align-items: flex-end;
+      padding: calc(var(--nav-h) + 40px) clamp(16px, 5vw, 64px) clamp(56px, 9vh, 96px);
+      overflow: hidden; isolation: isolate;
+      background: #0d0a07 url('assets/lootruna/img/hero_poster.webp') center / cover no-repeat;
+    }
+    .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0; transition: opacity 1s ease; }
+    .hero-video.ready { opacity: 1; }
+    .hero::after {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(14,10,7,.82) 0%, rgba(14,10,7,.45) 45%, rgba(14,10,7,0) 75%),
+        linear-gradient(0deg, var(--bg) 0%, rgba(20,16,12,0) 38%),
+        linear-gradient(180deg, rgba(14,10,7,.55) 0%, rgba(14,10,7,0) 22%);
+    }
+    .hero-inner { max-width: 780px; }
+    .hero-badge { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .hero-badge img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.6), 0 0 0 2px rgba(255,200,90,.45); }
+    .hero-badge span { font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; font-size: .78rem; color: var(--gold); }
+    .hero h1 {
+      margin: 0; font-weight: 900; line-height: .95; letter-spacing: .02em;
+      font-size: clamp(3.4rem, 10vw, 7.4rem);
+      background: linear-gradient(180deg, #fff3cf 0%, var(--gold) 55%, #d98622 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(0,0,0,.65));
+    }
+    .hero .sub {
+      display: block; margin-top: 6px; font-family: 'Cinzel', serif; font-weight: 700;
+      font-size: clamp(1.05rem, 2.6vw, 1.6rem); letter-spacing: .34em; text-transform: uppercase; color: var(--text);
+      text-shadow: 0 2px 12px rgba(0,0,0,.8);
+    }
+    .hero .tagline { margin: 22px 0 0; font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: var(--text); max-width: 520px; text-shadow: 0 2px 14px rgba(0,0,0,.85); }
+    .store-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; color: var(--text-dim); font-size: .95rem; text-shadow: 0 1px 8px rgba(0,0,0,.9); }
+    .hero-meta i { color: var(--gold); margin-right: 6px; }
+    .scroll-cue {
+      position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+      color: var(--gold); opacity: .75; font-size: 1.2rem; animation: bob 2.2s ease-in-out infinite;
+    }
+    @keyframes bob { 50% { transform: translate(-50%, 8px); } }
+
+    /* ---------- Pillars ---------- */
+    .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1200px; margin: -10px auto 0; padding: 0 clamp(16px, 4vw, 40px); position: relative; z-index: 2; }
+    .pillar { background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px; }
+    .pillar i { font-size: 1.4rem; color: var(--gold); }
+    .pillar h3 { margin: 10px 0 4px; font-size: 1.05rem; }
+    .pillar p { margin: 0; color: var(--text-dim); font-size: .95rem; line-height: 1.5; }
+
+    /* ---------- Heroes ---------- */
+    .classes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .class-card {
+      position: relative; border-radius: 22px; overflow: hidden; text-align: center;
+      background: radial-gradient(120% 70% at 50% 30%, var(--glow, rgba(255,170,60,.28)), transparent 70%), linear-gradient(180deg, #2a2016, #18120d);
+      border: 1px solid var(--line); padding: 18px 14px 22px;
+      transition: transform .35s, border-color .35s, box-shadow .35s;
+    }
+    .class-card:hover { transform: translateY(-8px); border-color: var(--line-strong); box-shadow: var(--shadow); }
+    .class-card .art { height: 300px; display: flex; align-items: flex-end; justify-content: center; }
+    .class-card img { max-height: 100%; width: auto; filter: drop-shadow(0 16px 18px rgba(0,0,0,.6)); transition: transform .4s; }
+    .class-card:hover img { transform: scale(1.05); }
+    .class-card .role { display: inline-block; margin-top: 14px; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+    .class-card h3 { margin: 4px 0 8px; font-size: 1.35rem; }
+    .class-card p { margin: 0; font-size: .92rem; color: var(--text-dim); line-height: 1.5; }
+
+    /* ---------- World / features ---------- */
+    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .tile {
+      position: relative; overflow: hidden; border-radius: 20px; min-height: 280px;
+      border: 1px solid var(--line); background: var(--card);
+      grid-column: span 2; display: flex; align-items: flex-end;
+    }
+    .tile.wide { grid-column: span 3; min-height: 340px; }
+    .tile.full { grid-column: span 4; min-height: 380px; }
+    .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+    .tile:hover img { transform: scale(1.06); }
+    .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14,10,7,.94) 0%, rgba(14,10,7,.35) 48%, rgba(14,10,7,0) 75%); }
+    .tile .cap { position: relative; z-index: 1; padding: 22px 22px 20px; }
+    .tile .tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #1a120a; background: var(--gold); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .tile h3 { margin: 0 0 4px; font-size: 1.35rem; line-height: 1.2; }
+    .tile p { margin: 0; color: var(--text-dim); font-size: .95rem; line-height: 1.5; max-width: 520px; }
+
+    /* ---------- Loot split ---------- */
+    .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 60px); align-items: center; }
+    .split .shots { position: relative; }
+    .split .shots img { border-radius: 18px; border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
+    .split .shots img + img { position: absolute; width: 56%; right: -4%; bottom: -14%; border-width: 2px; }
+    .split h2 { margin: 0 0 16px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
+    .checks { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+    .checks li { display: flex; gap: 12px; color: var(--text-dim); }
+    .checks i { color: var(--gold); margin-top: 5px; }
+    .rarity { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .rarity span { font-size: .78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; border: 1px solid currentColor; }
+
+    /* ---------- Clips ---------- */
+    .clips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .clip { border-radius: 18px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
+    .clip video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0d0a07; }
+    .clip figcaption { padding: 12px 16px 14px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .clip figcaption i { color: var(--gold); font-size: .85rem; }
+
+    /* ---------- Download CTA ---------- */
+    .cta {
+      position: relative; overflow: hidden; text-align: center; isolation: isolate;
+      padding: clamp(90px, 14vw, 160px) clamp(16px, 4vw, 40px);
+    }
+    .cta > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .cta::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(14,10,7,.55), rgba(14,10,7,.92) 75%), linear-gradient(0deg, var(--bg), transparent 30%, transparent 70%, var(--bg)); }
+    .cta h2 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; }
+    .cta p { margin: 0 auto; max-width: 560px; color: var(--text); font-size: 1.1rem; }
+    .cta .store-row { justify-content: center; }
+
+    /* ---------- Other games teaser ---------- */
+    .others { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--line); border-radius: 24px; padding: clamp(24px, 4vw, 40px); }
+    .others h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3.4vw, 2.1rem); }
+    .others p { margin: 0; color: var(--text-dim); }
+    .others-icons { display: flex; gap: 10px; margin-top: 18px; }
+    .others-icons img { width: 58px; height: 58px; border-radius: 14px; box-shadow: 0 6px 14px rgba(0,0,0,.5); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1080px) {
+      .classes { grid-template-columns: repeat(5, minmax(200px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; margin: 0 calc(-1 * clamp(16px, 4vw, 40px)); padding-left: clamp(16px, 4vw, 40px); padding-right: clamp(16px, 4vw, 40px); scrollbar-width: thin; }
+      .class-card { scroll-snap-align: center; }
+      .pillars { grid-template-columns: repeat(2, 1fr); }
+      .bento { grid-template-columns: repeat(2, 1fr); }
+      .tile, .tile.wide { grid-column: span 1; }
+      .tile.full { grid-column: span 2; }
+      .clips { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 767px) {
+      .hero { background-image: url('assets/lootruna/img/hero_poster_mobile.webp'); align-items: flex-end; }
+      .hero::after { background: linear-gradient(0deg, var(--bg) 0%, rgba(14,10,7,.82) 34%, rgba(14,10,7,.15) 62%, rgba(14,10,7,.45) 100%); }
+      .hero-badge img { width: 52px; height: 52px; }
+      .store { min-width: 0; flex: 1 1 150px; padding: 9px 12px; }
+      .store b { font-size: 1.02rem; }
+      .pillars { margin-top: 0; }
+      .bento { grid-template-columns: 1fr; }
+      .tile, .tile.wide, .tile.full { grid-column: span 1; min-height: 260px; }
+      .split { grid-template-columns: 1fr; }
+      .split .shots { margin-bottom: 40px; }
+      .clips { grid-template-columns: 1fr; }
+      .others { grid-template-columns: 1fr; }
+      .class-card .art { height: 250px; }
+    }
+    @media (max-width: 420px) {
+      .pillars { gap: 10px; }
+      .pillar { padding: 16px 14px; }
+      .pillar h3 { font-size: .95rem; }
+      .pillar p { font-size: .86rem; }
+      .store small { font-size: .6rem; white-space: nowrap; }
+      .store i { font-size: 1.6rem; width: 24px; }
+    }
+  </style>
 </head>
 <body>
 
-<canvas id="stars"></canvas>
-
-<nav>
-    <a href="#top" class="nav-logo">
-        <img src="https://play-lh.googleusercontent.com/w40WtWsNy5_mC0p0Nd_uyjOx381SqmCGszFpmPDeU3VgWPeA4UXmDm2xhg1Kuvuwiwc=w240-h480-rw" alt="Tiny Bat Games logo" onerror="this.style.display='none'">
-        Tiny Bat Games
-    </a>
-    <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#games">Games</a>
-        <a href="#contact">Contact</a>
-    </div>
+<nav class="nav" aria-label="Main">
+  <a href="./" class="brand"><img src="assets/tbg-logo.webp" alt="" width="38" height="38"><span>Tiny Bat Games</span></a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  <div class="nav-links">
+    <a href="#heroes">Heroes</a>
+    <a href="#world">World</a>
+    <a href="#loot">Loot</a>
+    <a href="#clips">Clips</a>
+    <a href="other-games/">Other Games</a>
+    <a href="#download" class="nav-cta">Play Free</a>
+  </div>
 </nav>
 
 <!-- ===== HERO ===== -->
-<header id="top" class="hero">
-    <p class="eyebrow">Indie Game Developer</p>
-    <h1>Tiny Bat Games</h1>
-    <p class="tagline">I design and build immersive mobile simulators and high-speed arcade games — solo-crafted from first pixel to launch.</p>
-    <div class="hero-cta">
-        <a href="#games" class="btn btn-primary"><i class="fas fa-gamepad"></i> View My Games</a>
-        <a href="#contact" class="btn btn-ghost"><i class="fas fa-paper-plane"></i> Get in Touch</a>
+<header class="hero" id="top">
+  <video class="hero-video" muted loop playsinline preload="none" poster="assets/lootruna/img/hero_poster.webp" aria-hidden="true" data-src="assets/lootruna/clips/hero.mp4"></video>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <img src="assets/lootruna/img/icon.webp" alt="Lootruna app icon" width="64" height="64">
+      <span>A Tiny Bat Games RPG</span>
     </div>
-    <a href="#about" class="scroll-hint" aria-label="Scroll down"><i class="fas fa-chevron-down"></i></a>
+    <h1>Lootruna</h1>
+    <span class="sub">Co-op RPG</span>
+    <p class="tagline">Gather your party, storm a dragon's lair and fight for loot worth bragging about — together with friends, online.</p>
+    <div class="store-row" id="hero-stores">
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.tinybatgames.lootrunarpg" target="_blank" rel="noopener">
+        <i class="fab fa-google-play"></i><span><small>Get it on</small><b>Google Play</b></span>
+      </a>
+      <a class="store" href="https://apps.apple.com/app/id6825359435" target="_blank" rel="noopener">
+        <i class="fab fa-apple"></i><span><small>Download on the</small><b>App Store</b></span>
+      </a>
+    </div>
+    <div class="hero-meta">
+      <span><i class="fas fa-users"></i>Online co-op</span>
+      <span><i class="fas fa-shield-halved"></i>5 hero classes</span>
+      <span><i class="fas fa-gift"></i>Free to play</span>
+    </div>
+  </div>
+  <a href="#pillars" class="scroll-cue" aria-label="Scroll down"><i class="fas fa-chevron-down"></i></a>
 </header>
 
-<!-- ===== ABOUT ===== -->
-<section id="about" class="block reveal">
-    <h2 class="section-title">About Me</h2>
-    <div class="about-grid">
-        <div class="about-text">
-            <p>I'm an independent game developer behind <strong>Tiny Bat Games</strong>. I love turning simple ideas into addictive, polished experiences that anyone can pick up and play.</p>
-            <p>From <strong>driving simulators</strong> to <strong>fast-paced arcade racers</strong> and <strong>retro tower defense</strong>, I handle every part of the process — design, code, art, and release — to ship games players actually enjoy.</p>
-        </div>
-        <div class="stats">
-            <div class="stat-card"><span class="num">4+</span><div class="label">Games Released</div></div>
-            <div class="stat-card"><span class="num">100%</span><div class="label">Solo Made</div></div>
-            <div class="stat-card"><span class="num">3D</span><div class="label">&amp; 2D Worlds</div></div>
-            <div class="stat-card"><span class="num">∞</span><div class="label">Ideas Ahead</div></div>
-        </div>
+<!-- ===== PILLARS ===== -->
+<div class="pillars" id="pillars">
+  <div class="pillar reveal"><i class="fas fa-people-group"></i><h3>Play Together</h3><p>Open a room, invite friends and clear camps, dungeons and bosses as a party.</p></div>
+  <div class="pillar reveal"><i class="fas fa-dragon"></i><h3>Raid Bosses</h3><p>Dragons, colossi and a sand wyrm the size of a dune are waiting.</p></div>
+  <div class="pillar reveal"><i class="fas fa-gem"></i><h3>Chase Loot</h3><p>Gear drops in five rarities — glowing beams mark the good stuff.</p></div>
+  <div class="pillar reveal"><i class="fas fa-hammer"></i><h3>Forge &amp; Upgrade</h3><p>Push your weapon to +9 at the blacksmith… if you dare risk it.</p></div>
+</div>
+
+<!-- ===== HEROES ===== -->
+<section class="section" id="heroes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Choose your hero</p>
+      <h2>Five Classes, One Party</h2>
+      <p>Every class plays differently and every party needs a mix. Gear changes your look piece by piece as you level up.</p>
     </div>
-    <div class="skills">
-        <span class="skill-tag">Unity</span>
-        <span class="skill-tag">C#</span>
-        <span class="skill-tag">Game Design</span>
-        <span class="skill-tag">Mobile</span>
-        <span class="skill-tag">3D Simulation</span>
-        <span class="skill-tag">Pixel Art</span>
-        <span class="skill-tag">Arcade</span>
+    <div class="classes">
+      <article class="class-card reveal" style="--glow: rgba(220, 70, 50, .35)">
+        <div class="art"><img src="assets/lootruna/heroes/warrior_idle_front.webp" alt="Warrior hero with sword and shield" loading="lazy" width="372" height="640"></div>
+        <span class="role">Frontline</span>
+        <h3>Warrior</h3>
+        <p>Three-hit sword combos, a crushing finisher and a shield that keeps the party alive.</p>
+      </article>
+      <article class="class-card reveal" style="--glow: rgba(150, 90, 220, .35)">
+        <div class="art"><img src="assets/lootruna/heroes/ranger_idle_front.webp" alt="Ranger hero with a bow" loading="lazy" width="372" height="640"></div>
+        <span class="role">Ranged</span>
+        <h3>Ranger</h3>
+        <p>Fast on their feet, firing arrows that knock enemies back — every third shot pierces.</p>
+      </article>
+      <article class="class-card reveal" style="--glow: rgba(70, 180, 90, .35)">
+        <div class="art"><img src="assets/lootruna/heroes/mage_idle_front.webp" alt="Mage hero with a staff" loading="lazy" width="372" height="640"></div>
+        <span class="role">Burst caster</span>
+        <h3>Mage</h3>
+        <p>Exploding spell orbs and a massive piercing blast that clears whole packs.</p>
+      </article>
+      <article class="class-card reveal" style="--glow: rgba(255, 200, 110, .35)">
+        <div class="art"><img src="assets/lootruna/heroes/healer_idle_front.webp" alt="Healer hero holding a glowing orb" loading="lazy" width="372" height="640"></div>
+        <span class="role">Support</span>
+        <h3>Healer</h3>
+        <p>Wields an orb of light: heals, shields and holy waves that keep the whole party standing.</p>
+      </article>
+      <article class="class-card reveal" style="--glow: rgba(200, 40, 70, .35)">
+        <div class="art"><img src="assets/lootruna/heroes/assassin_idle_front.webp" alt="Assassin hero with twin daggers" loading="lazy" width="372" height="640"></div>
+        <span class="role">Melee DPS</span>
+        <h3>Assassin</h3>
+        <p>Twin daggers, shadow steps and poison — a blur of left-right combos and executes.</p>
+      </article>
     </div>
+  </div>
 </section>
 
-<!-- ===== GAMES ===== -->
-<section id="games" class="block reveal">
-    <h2 class="section-title">Featured Games</h2>
-    <p class="section-sub">A selection of titles I've built and published on the Google Play Store.</p>
-    <div class="games-grid">
+<div class="divider"></div>
 
-        <div class="game-card">
-            <img src="https://play-lh.googleusercontent.com/w40WtWsNy5_mC0p0Nd_uyjOx381SqmCGszFpmPDeU3VgWPeA4UXmDm2xhg1Kuvuwiwc=w240-h480-rw" alt="City Taxi Driver 3D" class="game-icon">
-            <h3>City Taxi Driver 3D</h3>
-            <p>Master the urban chaos! Pick up passengers and build your taxi empire in a realistic open world.</p>
-            <a href="https://play.google.com/store/apps/details?id=com.tinybatgames.CityTaxiDriver" class="btn-play">
-                <i class="fab fa-google-play"></i> Get on Android
-            </a>
-        </div>
-
-        <div class="game-card">
-            <img src="https://play-lh.googleusercontent.com/royFQw9Kc7g09diFog8pcC6TeyCmFleMrjWk4IXxY8kPy5Jsj69F2RIPx_fk0g0D-Vc=w240-h480-rw" alt="2 Player Racing" class="game-icon">
-            <h3>2 Player Car Racing</h3>
-            <p>Classic split-screen fun. Challenge your friends to a high-speed duel on a single device.</p>
-            <a href="https://play.google.com/store/apps/details?id=com.tinybatgames.TwoPlayerRacing" class="btn-play">
-                <i class="fab fa-google-play"></i> Get on Android
-            </a>
-        </div>
-
-        <div class="game-card">
-            <img src="https://play-lh.googleusercontent.com/nm3ijO7jwJZdc9rFmVjibpXDuxiY0W7xkG7iztNlrmyOWWirvplgvzP5oQPxGYsLLwEzfPbIuQxmgUAA1kK0wA=w240-h480-rw" alt="Traffic Racer" class="game-icon">
-            <h3>Traffic Racer</h3>
-            <p>Dodge cars and push your limits. Intense traffic dodging action with multiplayer capabilities.</p>
-            <a href="https://play.google.com/store/apps/developer?id=tinybatgames" class="btn-play">
-                <i class="fab fa-google-play"></i> Get on Android
-            </a>
-        </div>
-
-        <div class="game-card">
-            <img src="https://play-lh.googleusercontent.com/placeholder-icon" alt="Pixel TD" class="game-icon" onerror="this.style.opacity=0.3">
-            <h3>Pixel Tower Defense</h3>
-            <p>A strategic retro journey. Deploy towers and upgrade your defenses to survive the pixel waves.</p>
-            <a href="https://play.google.com/store/apps/details?id=com.tinybatgames.pixeltd" class="btn-play">
-                <i class="fab fa-google-play"></i> Get on Android
-            </a>
-        </div>
-
+<!-- ===== WORLD ===== -->
+<section class="section" id="world">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Explore</p>
+      <h2>A World Worth Raiding</h2>
+      <p>From a walled town to frozen passes and burning deserts — and the monsters that rule them.</p>
     </div>
+    <div class="bento">
+      <article class="tile full reveal">
+        <img src="assets/lootruna/img/12_town_aerial.webp" alt="Aerial view of Dawnhold town" loading="lazy" width="1280" height="720">
+        <div class="cap"><span class="tag">Hub town</span><h3>Dawnhold</h3><p>Your home base: blacksmith, market, stables, quest board and the portals that lead to adventure.</p></div>
+      </article>
+      <article class="tile reveal">
+        <img src="assets/lootruna/img/21_dragon_lair_party.webp" alt="A party of heroes fighting together" loading="lazy" width="1280" height="720">
+        <div class="cap"><span class="tag">Co-op</span><h3>Better Together</h3><p>Party up online, share XP and loot, and trade gear with friends.</p></div>
+      </article>
+      <article class="tile wide reveal">
+        <img src="assets/lootruna/img/10_frostveil.webp" alt="Snowy Frostveil region" loading="lazy" width="1280" height="720">
+        <div class="cap"><span class="tag">Region</span><h3>Frostveil</h3><p>Snowbound village, frozen lakes and crystal chasms — guarded by the Frost Colossus.</p></div>
+      </article>
+      <article class="tile wide reveal">
+        <img src="assets/lootruna/img/11_scorched_sands.webp" alt="Scorched Sands desert" loading="lazy" width="1280" height="720">
+        <div class="cap"><span class="tag">Region</span><h3>Scorched Sands</h3><p>Sun-bleached ruins, skeleton graveyards and things moving under the dunes.</p></div>
+      </article>
+      <article class="tile full reveal">
+        <img src="assets/lootruna/img/24_dragon_lair_ultimate.webp" alt="Party unleashing ultimates on a dragon" loading="lazy" width="1280" height="720">
+        <div class="cap"><span class="tag">Party raid</span><h3>Dragon's Lair</h3><p>Bring your party into the lair, dodge fire breath and meteor storms, and bring the dragon down.</p></div>
+      </article>
+      <article class="tile reveal">
+        <img src="assets/lootruna/img/37_sandworm.webp" alt="Dune Wyrm bursting out of the sand" loading="lazy" width="1280" height="720">
+        <div class="cap"><span class="tag">Boss</span><h3>Dune Wyrm</h3><p>Watch the sand. When it shakes, run.</p></div>
+      </article>
+      <article class="tile wide reveal">
+        <img src="assets/lootruna/img/31_siege_crowd.webp" alt="Dozens of players gathered for the Siege event" loading="lazy" width="1280" height="720">
+        <div class="cap"><span class="tag">50-player event</span><h3>The Siege</h3><p>A massive PvE event where up to fifty heroes stand against a dragon side by side.</p></div>
+      </article>
+      <article class="tile wide reveal">
+        <img src="assets/lootruna/img/38_storm_spire_golem.webp" alt="Storm Spire golem boss" loading="lazy" width="1280" height="720">
+        <div class="cap"><span class="tag">Boss arena</span><h3>Storm Spire</h3><p>Climb into the storm and face the lightning-charged golem at its peak.</p></div>
+      </article>
+      <article class="tile reveal">
+        <img src="assets/lootruna/img/53_pvp_clash.webp" alt="Players clashing in the PvP event" loading="lazy" width="1280" height="720">
+        <div class="cap"><span class="tag">PvP event</span><h3>Blood Ring</h3><p>A timed PvP island: fight other parties and monsters for black coins.</p></div>
+      </article>
+      <article class="tile reveal">
+        <img src="assets/lootruna/img/40_cosmetic_wings.webp" alt="Hero wearing cosmetic wings" loading="lazy" width="1280" height="720">
+        <div class="cap"><span class="tag">Style</span><h3>Cosmetics</h3><p>Wings, mounts and pets — look the part. Cosmetics never sell power.</p></div>
+      </article>
+    </div>
+  </div>
 </section>
 
-<!-- ===== CONTACT ===== -->
-<section id="contact" class="block contact reveal">
-    <h2 class="section-title">Let's Connect</h2>
-    <p class="section-sub">Have an idea, feedback, or a collaboration in mind? I'd love to hear from you.</p>
-    <a href="mailto:tinybatgames@gmail.com" class="btn btn-primary"><i class="fas fa-envelope"></i> tinybatgames@gmail.com</a>
+<div class="divider"></div>
+
+<!-- ===== LOOT ===== -->
+<section class="section" id="loot">
+  <div class="wrap split">
+    <div class="shots reveal">
+      <img src="assets/lootruna/img/06_loot.webp" alt="Loot dropping with glowing rarity beams" loading="lazy" width="1280" height="720">
+      <img src="assets/lootruna/img/07_upgrade.webp" alt="Upgrading gear at the blacksmith" loading="lazy" width="1280" height="720">
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">The loot run</p>
+      <h2>Every Fight Can Drop a Legend</h2>
+      <p style="color:var(--text-dim);margin:0">Class weapons and full armor sets drop piece by piece. Collect a set for bonus stats, then gamble on the forge to push it further.</p>
+      <ul class="checks">
+        <li><i class="fas fa-check"></i>Set bonuses for 3 and 5 matching pieces</li>
+        <li><i class="fas fa-check"></i>Dungeons, daily vault runs and world bosses</li>
+        <li><i class="fas fa-check"></i>Unlock powerful abilities as you level up</li>
+      </ul>
+      <div class="rarity">
+        <span style="color:#d8d0c0">Common</span>
+        <span style="color:#6fd36b">Uncommon</span>
+        <span style="color:#5aa8ff">Rare</span>
+        <span style="color:#c27bff">Epic</span>
+        <span style="color:#ff9a3d">Legendary</span>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
-<footer>
-    <div class="social-links">
-        <a href="https://play.google.com/store/apps/developer?id=tinybatgames" title="Google Play Store"><i class="fab fa-google-play"></i></a>
-        <a href="mailto:tinybatgames@gmail.com" title="Contact Email"><i class="fas fa-envelope"></i></a>
+<div class="divider"></div>
+
+<!-- ===== CLIPS ===== -->
+<section class="section" id="clips">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">In motion</p>
+      <h2>Straight From the Game</h2>
+      <p>Real gameplay captures — no fancy cinematics, just heroes and the things they fight.</p>
     </div>
-    <p class="copyright">© 2026 Tiny Bat Games. All rights reserved.</p>
+    <div class="clips">
+      <figure class="clip reveal" style="margin:0"><video muted loop playsinline preload="none" poster="assets/lootruna/clips/siege_dragon_breath.webp" data-src="assets/lootruna/clips/siege_dragon_breath.mp4"></video><figcaption><i class="fas fa-fire"></i>Siege — dragon breath</figcaption></figure>
+      <figure class="clip reveal" style="margin:0"><video muted loop playsinline preload="none" poster="assets/lootruna/clips/dragon_lair_meteors.webp" data-src="assets/lootruna/clips/dragon_lair_meteors.mp4"></video><figcaption><i class="fas fa-meteor"></i>Dragon's Lair — meteor storm</figcaption></figure>
+      <figure class="clip reveal" style="margin:0"><video muted loop playsinline preload="none" poster="assets/lootruna/clips/sandworm_erupt.webp" data-src="assets/lootruna/clips/sandworm_erupt.mp4"></video><figcaption><i class="fas fa-worm"></i>Dune Wyrm erupts</figcaption></figure>
+      <figure class="clip reveal" style="margin:0"><video muted loop playsinline preload="none" poster="assets/lootruna/clips/storm_spire_boss.webp" data-src="assets/lootruna/clips/storm_spire_boss.mp4"></video><figcaption><i class="fas fa-bolt"></i>Storm Spire boss</figcaption></figure>
+      <figure class="clip reveal" style="margin:0"><video muted loop playsinline preload="none" poster="assets/lootruna/clips/pvp_meteor.webp" data-src="assets/lootruna/clips/pvp_meteor.mp4"></video><figcaption><i class="fas fa-khanda"></i>PvP — meteor ultimate</figcaption></figure>
+      <figure class="clip reveal" style="margin:0"><video muted loop playsinline preload="none" poster="assets/lootruna/clips/cosmetics_wings.webp" data-src="assets/lootruna/clips/cosmetics_wings.mp4"></video><figcaption><i class="fas fa-feather"></i>Cosmetic wings</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOWNLOAD ===== -->
+<section class="cta" id="download">
+  <img src="assets/lootruna/img/34_siege_dragon_closeup.webp" alt="" loading="lazy" width="1280" height="720">
+  <div class="reveal">
+    <p class="eyebrow">Your party is waiting</p>
+    <h2>Play Lootruna Free</h2>
+    <p>Available now on Android and iOS. Grab your friends and start the loot run.</p>
+    <div class="store-row">
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.tinybatgames.lootrunarpg" target="_blank" rel="noopener">
+        <i class="fab fa-google-play"></i><span><small>Get it on</small><b>Google Play</b></span>
+      </a>
+      <a class="store" href="https://apps.apple.com/app/id6825359435" target="_blank" rel="noopener">
+        <i class="fab fa-apple"></i><span><small>Download on the</small><b>App Store</b></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OTHER GAMES ===== -->
+<section class="section" id="other-games">
+  <div class="wrap">
+    <div class="others reveal">
+      <div>
+        <p class="eyebrow">Also by Tiny Bat Games</p>
+        <h2>Looking for Something Faster?</h2>
+        <p>Taxis, split-screen racers and retro tower defense — check out the rest of the library.</p>
+        <div class="others-icons">
+          <img src="https://play-lh.googleusercontent.com/w40WtWsNy5_mC0p0Nd_uyjOx381SqmCGszFpmPDeU3VgWPeA4UXmDm2xhg1Kuvuwiwc=w240-h480-rw" alt="City Taxi Driver 3D" loading="lazy" width="58" height="58">
+          <img src="https://play-lh.googleusercontent.com/royFQw9Kc7g09diFog8pcC6TeyCmFleMrjWk4IXxY8kPy5Jsj69F2RIPx_fk0g0D-Vc=w240-h480-rw" alt="2 Player Car Racing" loading="lazy" width="58" height="58">
+          <img src="https://play-lh.googleusercontent.com/nm3ijO7jwJZdc9rFmVjibpXDuxiY0W7xkG7iztNlrmyOWWirvplgvzP5oQPxGYsLLwEzfPbIuQxmgUAA1kK0wA=w240-h480-rw" alt="Traffic Racer" loading="lazy" width="58" height="58">
+        </div>
+      </div>
+      <a href="other-games/" class="btn btn-ghost">Other Games <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="contact">
+  <a href="./" class="brand"><img src="assets/tbg-logo.webp" alt="" width="38" height="38" loading="lazy"><span>Tiny Bat Games</span></a>
+  <div class="footer-links">
+    <a href="#top">Lootruna</a>
+    <a href="other-games/">Other Games</a>
+    <a href="privacy-policy/">Privacy Policy</a>
+    <a href="mailto:tinybatgames@gmail.com">Contact</a>
+  </div>
+  <div class="socials">
+    <a href="https://play.google.com/store/apps/details?id=com.tinybatgames.lootrunarpg" title="Lootruna on Google Play" aria-label="Google Play"><i class="fab fa-google-play"></i></a>
+    <a href="https://apps.apple.com/app/id6825359435" title="Lootruna on the App Store" aria-label="App Store"><i class="fab fa-apple"></i></a>
+    <a href="mailto:tinybatgames@gmail.com" title="Contact Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+  </div>
+  <p class="copyright">© <span id="year">2026</span> Tiny Bat Games. All rights reserved.</p>
 </footer>
 
+<script src="assets/site.js?v=2" defer></script>
 <script>
-    /* --- Starfield --- */
-    (function () {
-        const canvas = document.getElementById('stars');
-        const ctx = canvas.getContext('2d');
-        let stars = [];
+  (function () {
+    var conn = navigator.connection || {};
+    var lite = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            const count = Math.floor((canvas.width * canvas.height) / 9000);
-            stars = Array.from({ length: count }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                r: Math.random() * 1.4 + 0.2,
-                a: Math.random() * 0.6 + 0.2,
-                tw: Math.random() * 0.02 + 0.005
-            }));
+    /* Hero background video: desktop / tablet only, never on data saver or reduced motion */
+    var hero = document.querySelector('.hero-video');
+    if (hero && !lite && !reduced && window.matchMedia('(min-width: 768px)').matches) {
+      hero.src = hero.dataset.src;
+      hero.addEventListener('playing', function () { hero.classList.add('ready'); }, { once: true });
+      var p = hero.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+
+    /* Clip cards: load on approach, play only while visible */
+    var clips = document.querySelectorAll('.clip video');
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) v.src = v.dataset.src;
+          if (!reduced) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        } else if (v.src) {
+          v.pause();
         }
-
-        function draw() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (const s of stars) {
-                s.a += s.tw;
-                if (s.a > 0.9 || s.a < 0.2) s.tw *= -1;
-                ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(120, 190, 255, ' + s.a + ')';
-                ctx.fill();
-            }
-            requestAnimationFrame(draw);
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-        draw();
-    })();
-
-    /* --- Reveal on scroll --- */
-    (function () {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((e) => {
-                if (e.isIntersecting) {
-                    e.target.classList.add('visible');
-                    observer.unobserve(e.target);
-                }
-            });
-        }, { threshold: 0.12 });
-        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-    })();
+      });
+    }, { threshold: 0.35 });
+    if (!lite) clips.forEach(function (v) { io.observe(v); });
+  })();
 </script>
-
 </body>
 </html>
