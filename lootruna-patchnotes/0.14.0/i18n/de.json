@@ -1,7 +1,6 @@
 {
   "meta.title": "Lootruna 0.14.0 Patchnotes — Die Taverne und der Inseldrache | Tiny Bat Games",
   "meta.desc": "Lootruna 0.14.0: eine Taverne für 50 Spieler mit Barden, ein Drache auf der PvP-Insel, der ein Mythisch-Item fallen lassen kann, 10 neue Rüstungssets, Rangabzeichen, ein Schwurgewölbe für 16 Spieler, Schmied-Verbesserungen und viele Fehlerbehebungen.",
-
   "nav.tavern": "Taverne",
   "nav.dragon": "Inseldrache",
   "nav.sets": "Rüstungssets",
@@ -9,19 +8,16 @@
   "nav.lootruna": "Lootruna",
   "nav.play": "Gratis spielen",
   "nav.lang": "Sprache",
-
   "hero.ver": "Update 0.14.0",
   "hero.verSub": "· Patchnotes",
   "hero.title": "Die Taverne &amp; der Inseldrache",
   "hero.lead": "Nimm Platz in Dawnholds neuer Taverne für 50 Spieler, jage einen Drachen mit Mythisch-Beute auf der PvP-Insel und rüste dich mit zehn brandneuen Rüstungssets aus.",
-
   "toc.tavern": "Die Taverne",
   "toc.dragon": "Inseldrache",
   "toc.sets": "10 Rüstungssets",
   "toc.badges": "Rangabzeichen",
   "toc.vault": "Gewölbe für 16",
   "toc.smith": "Schmied",
-
   "tav.tag": "Neuer Treffpunkt",
   "tav.title": "Die Taverne öffnet ihre Türen",
   "tav.lead": "Ein gemütlicher neuer Treffpunkt an Dawnholds Ostweg. Bis zu <b>50 Spieler</b> können sich in einem Raum versammeln — keine Kämpfe, keine Karte, nur gute Gesellschaft.",
@@ -30,7 +26,6 @@
   "tav.l3": "<b>Live-Barden</b> spielen Tavernenlieder auf der Bühne, machen Pause und spielen dann weiter.",
   "tav.l4": "Ein Wirt hinter dem Tresen und <b>Mars</b>, der getigerte Kater, der auf der Theke döst.",
   "tav.l5": "Offen für <b>jede Stufe</b> — geh einfach durch den leuchtenden Ring an der Tür.",
-
   "dr.tag": "PvP-Event",
   "dr.title": "Ein Drache über der PvP-Insel",
   "dr.lead": "Einmal pro PvP-Event, zu einem zufälligen Zeitpunkt, stößt ein gewaltiger roter Drache aus den Wolken herab, kreist brüllend über dem Kampfring und landet. Dann beginnt der echte Kampf — Monster, Rivalen und ein Raidboss, alles auf einmal.",
@@ -38,9 +33,8 @@
   "dr.l2": "Stirbst du, wird dein Schadenszähler zurückgesetzt. Überleben ist genauso wichtig wie hart zuzuschlagen.",
   "dr.l3": "Gemacht für die Menge: Eine kleine Gruppe schafft ihn nicht allein. Alle Helfer erhalten <b>Boss-EXP</b>.",
   "dr.l4": "Verfolge ihn auf der Weltkarte und der Minikarte, während er fliegt und wo er landet.",
-  "dr.l5": "Bonus: <b>Inselmonster droppen jetzt Mythisch-Items</b> — eine Chance von 1 zu 1.000 pro Item-Drop, höher als im Gloamwood.",
+  "dr.l5": "Bonus: <b>Inselmonster droppen jetzt Mythisch-Items</b> — häufiger als im Gloamwood.",
   "dr.end": "Bringt ihn niemand vor Eventende zu Fall, fliegt der Drache davon — und nimmt sein Mythisch-Item mit.",
-
   "sets.eyebrow": "Neue Beute",
   "sets.title": "10 neue Rüstungssets",
   "sets.lead": "Zwei neue Sets für jede Klasse. Sie droppen als Rüstung der höchsten Stufe mit derselben Stärke und demselben Ausrüstungswert wie dein aktuell bestes Set — trägst du aber alle fünf Teile, schaltest du zusätzlich zum normalen Setbonus <b>zwei thematische Bonuswerte</b> frei. Mythische Versionen behalten ihr Aussehen.",
@@ -74,8 +68,7 @@
   "sets.c2t": "Neue Werteanzeige",
   "sets.c2p": "Das Inventar zeigt deine Charakterwerte jetzt übersichtlich in einem 3×3-Raster, mit einem Set-Banner, das aufleuchtet, sobald alle fünf Teile angelegt sind.",
   "sets.c3t": "Gildensets &amp; Drachenschmuck",
-  "sets.c3p": "Gildensets (Schwurgewölbe) sind <span class=\"up\">5 % stärker</span>, und Flammendrachen-Schmuck gibt jetzt spürbar mehr Ausrüstungswert.",
-
+  "sets.c3p": "Gildensets (Schwurgewölbe) sind <span class=\"up\">stärker</span>, und Flammendrachen-Schmuck gibt jetzt mehr Ausrüstungswert.",
   "bd.eyebrow": "Prahlrechte",
   "bd.title": "Rangabzeichen",
   "bd.lead": "Erreiche die Top 3 einer Bestenliste, und neben deinem Namen über deinem Kopf erscheint ein Abzeichen — für alle sichtbar.",
@@ -85,21 +78,18 @@
   "bd.live": "Live-Top-3",
   "bd.week": "Top 3 der letzten Woche",
   "bd.note": "Mehr als eins? Angezeigt wird dein bestes. Diese Abzeichen ersetzen die wöchentliche Belohnung für den Ausrüstungswert.",
-
   "va.tag": "Gilde &amp; Gruppenspiel",
   "va.title": "Größere Raids, klarere Unterstützung",
   "va.l1": "<b>Das Schwurgewölbe fasst jetzt 16 Spieler</b> (statt 8). Der Boss skaliert mit der Gruppe und <b>alle</b> darin erhalten einen Beutewurf.",
   "va.l2": "<b>Heiler-Markierungen:</b> Heilungen, Schilde, Immunität, Boni durch Geweihten Boden und zerbrochene Rüstung erscheinen jetzt als kleine Symbole über Charakteren — bei Freunden wie bei Monstern.",
   "va.l3": "<b>Gruppenrahmen zeigen Schilde</b>, damit du auf einen Blick siehst, wer geschützt ist.",
   "va.l4": "Ein getarnter Assassine erscheint seiner eigenen Gruppe jetzt als schwacher Geist.",
-  "va.l5": "Fähigkeiten von Krieger, Magier und Heiler verursachen <span class=\"up\">+10 % Schaden im PvE</span>.",
-
+  "va.l5": "Fähigkeiten von Krieger, Magier und Heiler verursachen <span class=\"up\">mehr Schaden im PvE</span>.",
   "sm.tag": "Handwerk",
   "sm.title": "Schmied-Verbesserungen",
   "sm.l1": "<b>Gold-Verstärker:</b> Gib einen beliebigen Goldbetrag ein, um deine Aufwertungschance zu erhöhen — je größer der Einsatz, desto besser die Chancen.",
   "sm.l2": "<b>Auto-Umschmieden:</b> Wähle die gewünschten Werte und lege ein Edelstein-Budget fest. Der Schmied würfelt einen nach dem anderen neu, bis sie erscheinen — und du siehst jeden Wurf.",
   "sm.l3": "<b>Neue Bonuswerte:</b> Rüstungsteile können jetzt <b>Rüstung</b> erhalten, Schmuck <b>Abklingzeit</b>.",
-
   "it.eyebrow": "Shop",
   "it.title": "Neue Items",
   "it.aegis": "Aegis-Flügel",
@@ -112,7 +102,6 @@
   "it.vitD": "+Max. Leben für 1 Stunde, im PvE und PvP.",
   "it.bul": "Rolle des Bollwerks",
   "it.bulD": "+Rüstung für 1 Stunde. Mit Edelsteinen oder Gold kaufen.",
-
   "qol.eyebrow": "Komfort",
   "qol.title": "Kleinigkeiten, die du lieben wirst",
   "qol.1t": "Chat unten",
@@ -131,13 +120,12 @@
   "qol.7p": "Der Händler bietet jetzt in jedem Platz blaue und lila Ausrüstung zu festen Preisen an.",
   "qol.8t": "Günstigere Handwerkstasche",
   "qol.8p": "Die Handwerkstasche kostet jetzt 500 / 800 / 1.500 Edelsteine für 7 / 14 / 30 Tage.",
-
   "fx.eyebrow": "Unter der Haube",
   "fx.title": "Balance &amp; Fehlerbehebungen",
   "bal.title": "Balance &amp; Wirtschaft",
-  "bal.1": "<b>Monstergold</b> <span class=\"up\">+50 %</span> (Bosse unverändert).",
+  "bal.1": "<b>Monstergold</b> <span class=\"up\">erhöht</span> (Bosse unverändert).",
   "bal.2": "<b>Monster der PvP-Insel</b> können jetzt Mythisch-Items droppen.",
-  "bal.3": "<b>Mythische Aufwertungen</b> kosten doppelt so viel Gold.",
+  "bal.3": "<b>Mythische Verbesserungen</b> kosten jetzt mehr Gold.",
   "bal.4": "<b>Wegpunkt-Teleports</b> kosten jetzt Gold, steigend mit der Stufe (1.000 bis 10.000 auf Stufe 80).",
   "bal.5": "<b>Tränkebrauen:</b> Nur das Rezept für den Erhabenen Heiltrank bleibt — 4 Salbei + 200 Gold. Der Händler verkauft keinen Salbei mehr.",
   "bal.6": "<b>Pakete mit Königlichem Herzelixier</b> gibt es jetzt in Größen von 25 bis 200.",
@@ -154,13 +142,11 @@
   "bug.6": "Namenszeile im Inventar: größerer Name mit Stufe und Klasse darunter, Abzeichen ausgerichtet.",
   "bug.7": "Das GM-Abzeichen ist jetzt ein kleines Wappen neben dem Namen statt großem Text darüber.",
   "bug.8": "Viele kleinere Korrekturen und Leistungsverbesserungen.",
-
   "cta.eyebrow": "Wir sehen uns in der Taverne",
   "cta.title": "Jetzt Lootruna aktualisieren",
   "cta.text": "Version 0.14.0 wird für Android und iOS ausgerollt. Aktualisiere, schnapp dir deine Freunde und nimm Platz.",
   "store.getit": "Jetzt bei",
   "store.dl": "Laden im",
-
   "foot.notes": "Patchnotes",
   "foot.other": "Weitere Spiele",
   "foot.privacy": "Datenschutzerklärung",

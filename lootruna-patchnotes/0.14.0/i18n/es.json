@@ -1,7 +1,6 @@
 {
   "meta.title": "Notas del parche 0.14.0 de Lootruna — La Taberna y el Dragón de la Isla | Tiny Bat Games",
   "meta.desc": "Lootruna 0.14.0: una Taberna para 50 jugadores con bardos, un dragón en la isla PvP que puede soltar un objeto Mítico, 10 nuevos conjuntos de armadura, insignias de rango, una Cámara del Juramento para 16 jugadores, mejoras de herrería y muchas correcciones.",
-
   "nav.tavern": "Taberna",
   "nav.dragon": "Dragón de la Isla",
   "nav.sets": "Conjuntos",
@@ -9,19 +8,16 @@
   "nav.lootruna": "Lootruna",
   "nav.play": "Juega gratis",
   "nav.lang": "Idioma",
-
   "hero.ver": "Actualización 0.14.0",
   "hero.verSub": "· Notas del parche",
   "hero.title": "La Taberna y el Dragón de la Isla",
   "hero.lead": "Toma asiento en la nueva Taberna de Dawnhold para 50 jugadores, caza a un dragón que guarda un Mítico en la isla PvP y equípate con diez conjuntos de armadura totalmente nuevos.",
-
   "toc.tavern": "La Taberna",
   "toc.dragon": "Dragón de la Isla",
   "toc.sets": "10 conjuntos",
   "toc.badges": "Insignias de rango",
   "toc.vault": "Cámara para 16",
   "toc.smith": "Herrería",
-
   "tav.tag": "Nuevo espacio social",
   "tav.title": "La Taberna abre sus puertas",
   "tav.lead": "Un nuevo y acogedor punto de encuentro en el camino este de Dawnhold. Hasta <b>50 jugadores</b> pueden reunirse en una sola sala: sin combates, sin mapa, solo buena compañía.",
@@ -30,7 +26,6 @@
   "tav.l3": "<b>Bardos en directo</b> tocan canciones de taberna en el escenario, descansan y vuelven a tocar.",
   "tav.l4": "Un tabernero tras la barra y <b>Mars</b>, el gato atigrado que duerme la siesta sobre el mostrador.",
   "tav.l5": "Abierta a <b>todos los niveles</b>: solo cruza el anillo brillante de la puerta.",
-
   "dr.tag": "Evento PvP",
   "dr.title": "Un dragón sobre la isla PvP",
   "dr.lead": "Una vez por evento PvP, en un momento aleatorio, un gran dragón rojo desciende de entre las nubes, sobrevuela rugiendo el anillo de batalla y aterriza. Entonces empieza la verdadera lucha: monstruos, rivales y un jefe de banda, todo a la vez.",
@@ -38,9 +33,8 @@
   "dr.l2": "Si mueres, tu contador de daño se reinicia. Sobrevivir importa tanto como golpear fuerte.",
   "dr.l3": "Hecho para multitudes: un grupo pequeño no puede derribarlo solo. Todos los que ayudan ganan <b>EXP de jefe</b>.",
   "dr.l4": "Síguelo en el mapa del mundo y el minimapa mientras vuela y donde aterriza.",
-  "dr.l5": "Extra: <b>los monstruos de la isla ahora sueltan Míticos</b>, con una probabilidad de 1 entre 1.000 por objeto soltado, mayor que en Gloamwood.",
+  "dr.l5": "Extra: <b>los monstruos de la isla ahora sueltan Míticos</b>, con más frecuencia que en Gloamwood.",
   "dr.end": "Si nadie lo derriba antes de que acabe el evento, el dragón se marcha volando… y se lleva su Mítico.",
-
   "sets.eyebrow": "Nuevo botín",
   "sets.title": "10 nuevos conjuntos de armadura",
   "sets.lead": "Dos conjuntos nuevos para cada clase. Caen como armadura de máximo nivel, con el mismo poder y la misma Puntuación de equipo que tu mejor conjunto actual, pero si llevas las cinco piezas desbloqueas <b>dos estadísticas temáticas extra</b> además de la bonificación normal del conjunto. Las versiones Míticas conservan su aspecto.",
@@ -74,8 +68,7 @@
   "sets.c2t": "Nuevo panel de estadísticas",
   "sets.c2p": "El inventario ahora muestra los valores de tu personaje en una cuadrícula clara de 3×3, con un estandarte de conjunto que se ilumina cuando llevas las cinco piezas.",
   "sets.c3t": "Conjuntos de gremio y joyas de dragón",
-  "sets.c3p": "Los conjuntos de gremio (Cámara del Juramento) son <span class=\"up\">un 5 % más fuertes</span>, y las joyas del Dragón de Fuego ahora dan bastante más Puntuación de equipo.",
-
+  "sets.c3p": "Los conjuntos de gremio (Cámara del Juramento) son <span class=\"up\">más fuertes</span>, y las joyas del Dragón de Fuego ahora dan más Puntuación de equipo.",
   "bd.eyebrow": "Para presumir",
   "bd.title": "Insignias de rango",
   "bd.lead": "Entra en el top 3 de una clasificación y aparecerá una insignia junto a tu nombre sobre tu cabeza, a la vista de todos.",
@@ -85,21 +78,18 @@
   "bd.live": "Top 3 en directo",
   "bd.week": "Top 3 de la semana pasada",
   "bd.note": "¿Tienes más de una? Se muestra la mejor. Estas insignias sustituyen la recompensa semanal de Puntuación de equipo.",
-
   "va.tag": "Gremio y grupo",
   "va.title": "Incursiones más grandes, apoyo más claro",
   "va.l1": "<b>La Cámara del Juramento ahora admite 16 jugadores</b> (antes 8). El jefe escala con el grupo y <b>todos</b> los que están dentro tiran por el botín.",
   "va.l2": "<b>Marcas del Sanador:</b> curaciones, escudos, inmunidad, bonos del Suelo Consagrado y armadura rota ahora se muestran como pequeños iconos sobre los personajes, tanto aliados como monstruos.",
   "va.l3": "<b>Los marcos de grupo muestran escudos</b>, para ver de un vistazo quién está protegido.",
   "va.l4": "Un Asesino oculto ahora aparece como un fantasma tenue para su propio grupo.",
-  "va.l5": "Las habilidades de Guerrero, Mago y Sanador hacen <span class=\"up\">+10 % de daño en PvE</span>.",
-
+  "va.l5": "Las habilidades de Guerrero, Mago y Sanador hacen <span class=\"up\">más daño en PvE</span>.",
   "sm.tag": "Artesanía",
   "sm.title": "Mejoras de herrería",
   "sm.l1": "<b>Potenciador de oro:</b> escribe la cantidad de oro que quieras para aumentar la probabilidad de mejora; cuanto mayor el potenciador, mejores las probabilidades.",
   "sm.l2": "<b>Reforja auto:</b> elige las estadísticas que quieres y fija un presupuesto de gemas. El herrero reforja una y otra vez hasta que aparecen, y tú ves cada tirada.",
   "sm.l3": "<b>Nuevas estadísticas extra:</b> las piezas de armadura ahora pueden obtener <b>Armadura</b> y la joyería <b>Enfriamiento</b>.",
-
   "it.eyebrow": "Tienda",
   "it.title": "Nuevos objetos",
   "it.aegis": "Alas de Égida",
@@ -112,7 +102,6 @@
   "it.vitD": "+Salud máxima durante 1 hora, en PvE y PvP.",
   "it.bul": "Pergamino del Baluarte",
   "it.bulD": "+Armadura durante 1 hora. Se compra con gemas u oro.",
-
   "qol.eyebrow": "Calidad de vida",
   "qol.title": "Pequeños detalles que te encantarán",
   "qol.1t": "Chat abajo",
@@ -131,13 +120,12 @@
   "qol.7p": "El mercader ahora ofrece equipo azul y morado en cada ranura a precios fijos.",
   "qol.8t": "Bolsa de artesanía más barata",
   "qol.8p": "El alquiler de la Bolsa de artesanía ahora cuesta 500 / 800 / 1.500 gemas por 7 / 14 / 30 días.",
-
   "fx.eyebrow": "Bajo el capó",
   "fx.title": "Equilibrio y correcciones",
   "bal.title": "Equilibrio y economía",
-  "bal.1": "<b>Oro de monstruos</b> <span class=\"up\">+50 %</span> (jefes sin cambios).",
+  "bal.1": "<b>Oro de monstruos</b> <span class=\"up\">aumentado</span> (jefes sin cambios).",
   "bal.2": "<b>Los monstruos de la isla PvP</b> ahora pueden soltar objetos Míticos.",
-  "bal.3": "<b>Las mejoras Míticas</b> cuestan el doble de oro.",
+  "bal.3": "<b>Mejorar objetos Míticos</b> ahora cuesta más oro.",
   "bal.4": "<b>Los viajes entre puntos de viaje</b> ahora cuestan oro según el nivel (de 1.000 hasta 10.000 a nivel 80).",
   "bal.5": "<b>Elaboración de pociones:</b> solo queda la receta de la Poción de Curación Suprema: 4 salvias + 200 de oro. El mercader ya no vende salvia.",
   "bal.6": "<b>Los paquetes de Elixir del Corazón Real</b> ahora van de 25 a 200 unidades.",
@@ -154,13 +142,11 @@
   "bug.6": "Línea de nombre en el inventario: nombre más grande con nivel y clase debajo, insignias alineadas.",
   "bug.7": "La insignia de GM ahora es un pequeño emblema junto al nombre en lugar de texto grande encima.",
   "bug.8": "Muchas correcciones menores y mejoras de rendimiento.",
-
   "cta.eyebrow": "Nos vemos en la Taberna",
   "cta.title": "Actualiza Lootruna ya",
   "cta.text": "La versión 0.14.0 se está publicando en Android e iOS. Actualiza, reúne a tus amigos y toma asiento.",
   "store.getit": "Disponible en",
   "store.dl": "Descárgalo en el",
-
   "foot.notes": "Notas del parche",
   "foot.other": "Otros juegos",
   "foot.privacy": "Política de privacidad",

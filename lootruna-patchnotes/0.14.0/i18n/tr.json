@@ -1,7 +1,6 @@
 {
   "meta.title": "Lootruna 0.14.0 Güncelleme Notları — Taverna ve Ada Ejderhası | Tiny Bat Games",
   "meta.desc": "Lootruna 0.14.0: ozanlarıyla 50 kişilik Taverna, PvP adasında Mitik düşürebilen bir ejderha, 10 yeni zırh seti, sıralama rozetleri, 16 kişilik Yemin Kasası, demirci yenilikleri ve pek çok düzeltme.",
-
   "nav.tavern": "Taverna",
   "nav.dragon": "Ada Ejderhası",
   "nav.sets": "Zırh Setleri",
@@ -9,19 +8,16 @@
   "nav.lootruna": "Lootruna",
   "nav.play": "Ücretsiz Oyna",
   "nav.lang": "Dil",
-
   "hero.ver": "Güncelleme 0.14.0",
   "hero.verSub": "· Güncelleme Notları",
   "hero.title": "Taverna ve Ada Ejderhası",
   "hero.lead": "Şafak Şehri'nin 50 kişilik yeni Tavernasında bir sandalye çek, PvP adasında Mitik taşıyan ejderhanın peşine düş ve on yepyeni zırh setiyle donan.",
-
   "toc.tavern": "Taverna",
   "toc.dragon": "Ada Ejderhası",
   "toc.sets": "10 Zırh Seti",
   "toc.badges": "Sıralama Rozetleri",
   "toc.vault": "16 Kişilik Kasa",
   "toc.smith": "Demirci",
-
   "tav.tag": "Yeni buluşma yeri",
   "tav.title": "Taverna Kapılarını Açıyor",
   "tav.lead": "Şafak Şehri'nin doğu yolunda sıcacık yeni bir mekân. Tek bir salonda <b>50 oyuncuya</b> kadar toplanabilirsiniz — kavga yok, harita yok, sadece güzel sohbet.",
@@ -30,7 +26,6 @@
   "tav.l3": "<b>Canlı ozanlar</b> sahnede taverna şarkıları çalar, mola verir, sonra yeniden başlar.",
   "tav.l4": "Tezgâhın arkasında bir barmen ve barın üstünde uyuklayan sarman kedi <b>Mars</b>.",
   "tav.l5": "<b>Her seviyeye</b> açık — kapıdaki parlayan halkadan geçmen yeter.",
-
   "dr.tag": "PvP etkinliği",
   "dr.title": "PvP Adasının Üstünde Bir Ejderha",
   "dr.lead": "Her PvP etkinliğinde bir kez, rastgele bir anda, dev bir kızıl ejderha bulutların arasından süzülür, kükreyerek savaş halkasının üstünde döner ve yere konar. Asıl savaş o zaman başlar — canavarlar, rakipler ve bir baskın bossu, hepsi aynı anda.",
@@ -38,9 +33,8 @@
   "dr.l2": "Ölürsen hasar sayacın sıfırlanır. Hayatta kalmak, sert vurmak kadar önemli.",
   "dr.l3": "Kalabalık ister: küçük bir grup tek başına deviremez. Yardım eden herkes <b>boss EXP'si</b> kazanır.",
   "dr.l4": "Uçarken ve konduğu yerde dünya haritasından ve mini haritadan takip et.",
-  "dr.l5": "Bonus: <b>ada canavarları artık Mitik düşürüyor</b> — eşya düşüşü başına 1.000'de 1 şans, Gloamwood'dan bile yüksek.",
+  "dr.l5": "Bonus: <b>ada canavarları artık Mitik düşürüyor</b> — Gloamwood'dan bile daha sık.",
   "dr.end": "Etkinlik bitmeden kimse onu deviremezse ejderha uçup gider — Mitik'i de yanında götürür.",
-
   "sets.eyebrow": "Yeni ganimet",
   "sets.title": "10 Yeni Zırh Seti",
   "sets.lead": "Her sınıfa iki yeni set. En üst kademe zırh olarak düşerler; güçleri ve Ekipman Puanları şu anki en iyi setinle aynı — ama beş parçanın hepsini giyersen normal set bonusunun üstüne <b>iki temalı bonus stat</b> açılır. Mitik sürümleri de görünümlerini korur.",
@@ -74,8 +68,7 @@
   "sets.c2t": "Yeni değerler paneli",
   "sets.c2p": "Envanter artık karakter değerlerini net bir 3×3 ızgarada gösteriyor; beş parçanın hepsi giyilince parlayan bir set şeridiyle.",
   "sets.c3t": "Lonca setleri ve ejderha takıları",
-  "sets.c3p": "Lonca (Yemin Kasası) setleri <span class=\"up\">%5 daha güçlü</span>, Alev Ejderi takıları da artık belirgin şekilde daha fazla Ekipman Puanı veriyor.",
-
+  "sets.c3p": "Lonca (Yemin Kasası) setleri <span class=\"up\">güçlendi</span>, Alev Ejderi takıları da artık daha fazla Ekipman Puanı veriyor.",
   "bd.eyebrow": "Hava atma hakkı",
   "bd.title": "Sıralama Rozetleri",
   "bd.lead": "Bir sıralamada ilk 3'e gir, başının üstünde adının yanında herkesin göreceği bir rozet belirsin.",
@@ -85,21 +78,18 @@
   "bd.live": "Canlı ilk 3",
   "bd.week": "Geçen haftanın ilk 3'ü",
   "bd.note": "Birden fazla rozetin mi var? En iyisi görünür. Ekipman Puanı haftalık ödülünün yerini bu rozetler alıyor.",
-
   "va.tag": "Lonca ve parti oyunu",
   "va.title": "Daha Büyük Baskınlar, Daha Net Destek",
   "va.l1": "<b>Yemin Kasası artık 16 oyuncu alıyor</b> (önceden 8). Boss kadroya göre güçlenir ve içerideki <b>herkes</b> ganimet zarı atar.",
   "va.l2": "<b>Şifacı işaretleri:</b> şifa, kalkan, bağışıklık, Kutsanmış Toprak artışı ve kırık zırh artık karakterlerin üstünde küçük ikonlarla görünüyor — dostlarda da canavarlarda da.",
   "va.l3": "<b>Parti çerçeveleri kalkanları gösteriyor</b>, kimin korunduğunu bir bakışta görürsün.",
   "va.l4": "Görünmez bir Suikastçı artık kendi partisine silik bir hayalet gibi görünüyor.",
-  "va.l5": "Savaşçı, Büyücü ve Şifacı yetenekleri <span class=\"up\">PvE'de %10 daha fazla hasar</span> veriyor.",
-
+  "va.l5": "Savaşçı, Büyücü ve Şifacı yetenekleri <span class=\"up\">PvE'de daha fazla hasar</span> veriyor.",
   "sm.tag": "Zanaat",
   "sm.title": "Demirci Yenilikleri",
   "sm.l1": "<b>Altın takviyesi:</b> istediğin miktarda altın yaz, +basma şansını yükselt — takviye ne kadar büyükse şans o kadar iyi.",
   "sm.l2": "<b>Otomatik yenileme:</b> istediğin statları seç, bir gem bütçesi belirle. Demirci onlar çıkana kadar tek tek yeniler — her zarı sen de izlersin.",
   "sm.l3": "<b>Yeni ek özellikler:</b> zırh parçalarına artık <b>Zırh</b>, takılara <b>Bekleme</b> çıkabiliyor.",
-
   "it.eyebrow": "Mağaza",
   "it.title": "Yeni Eşyalar",
   "it.aegis": "Aegis Kanatları",
@@ -112,7 +102,6 @@
   "it.vitD": "1 saat boyunca +azami can, PvE'de ve PvP'de.",
   "it.bul": "Siper Parşömeni",
   "it.bulD": "1 saat boyunca +zırh. Gem ya da altınla alınır.",
-
   "qol.eyebrow": "Kolaylıklar",
   "qol.title": "Seveceğin Küçük Şeyler",
   "qol.1t": "Sohbet altta",
@@ -131,13 +120,12 @@
   "qol.7p": "Tüccar artık her yuvada sabit fiyatlı mavi ve mor ekipman sunuyor.",
   "qol.8t": "Daha ucuz Zanaat Çantası",
   "qol.8p": "Zanaat Çantası kirası artık 7 / 14 / 30 gün için 500 / 800 / 1.500 gem.",
-
   "fx.eyebrow": "Perde arkası",
   "fx.title": "Denge ve Düzeltmeler",
   "bal.title": "Denge ve Ekonomi",
-  "bal.1": "<b>Canavar altını</b> <span class=\"up\">+%50</span> (bosslar değişmedi).",
+  "bal.1": "<b>Canavar altını</b> <span class=\"up\">arttı</span> (bosslar değişmedi).",
   "bal.2": "<b>PvP adası canavarları</b> artık Mitik eşya düşürebiliyor.",
-  "bal.3": "<b>Mitik +basma</b> artık iki kat altın tutuyor.",
+  "bal.3": "<b>Mitik +basma</b> altın bedeli arttı.",
   "bal.4": "<b>Kristal ışınlanmaları</b> artık seviyeye göre artan altın tutuyor (1.000'den Sv 80'de 10.000'e kadar).",
   "bal.5": "<b>İksir yapımı:</b> yalnız Yüce Şifa İksiri tarifi kaldı — 4 adaçayı + 200 altın. Tüccar artık adaçayı satmıyor.",
   "bal.6": "<b>Kraliyet Kalp İksiri paketleri</b> artık 25 ile 200 arası boyutlarda.",
@@ -154,13 +142,11 @@
   "bug.6": "Envanterde ad satırı: daha büyük ad, altında seviye ve sınıf, rozetler hizalı.",
   "bug.7": "GM rozeti artık adın üstünde iri yazı yerine adın yanında küçük bir arma.",
   "bug.8": "Pek çok küçük düzeltme ve performans iyileştirmesi.",
-
   "cta.eyebrow": "Tavernada görüşmek üzere",
   "cta.title": "Lootruna'yı Şimdi Güncelle",
   "cta.text": "0.14.0 sürümü Android ve iOS'ta yayılıyor. Güncelle, arkadaşlarını kap ve bir sandalye çek.",
   "store.getit": "Şuradan edinin:",
   "store.dl": "Şuradan indirin:",
-
   "foot.notes": "Güncelleme Notları",
   "foot.other": "Diğer Oyunlar",
   "foot.privacy": "Gizlilik Politikası",

@@ -1,7 +1,6 @@
 {
   "meta.title": "Lootruna 0.14.0 Patch Notes — The Tavern & The Isle Dragon | Tiny Bat Games",
   "meta.desc": "Lootruna 0.14.0: a 50-player Tavern with bards, a dragon on the PvP Isle that can drop a Mythic, 10 new armor sets, rank badges, a 16-player Oath Vault, blacksmith upgrades and many fixes.",
-
   "nav.tavern": "Tavern",
   "nav.dragon": "Isle Dragon",
   "nav.sets": "Armor Sets",
@@ -9,19 +8,16 @@
   "nav.lootruna": "Lootruna",
   "nav.play": "Play Free",
   "nav.lang": "Language",
-
   "hero.ver": "Update 0.14.0",
   "hero.verSub": "· Patch Notes",
   "hero.title": "The Tavern &amp; The Isle Dragon",
   "hero.lead": "Pull up a chair in Dawnhold's new 50-player Tavern, hunt a Mythic-carrying dragon on the PvP Isle, and gear up in ten brand-new armor sets.",
-
   "toc.tavern": "The Tavern",
   "toc.dragon": "Isle Dragon",
   "toc.sets": "10 Armor Sets",
   "toc.badges": "Rank Badges",
   "toc.vault": "16-Player Vault",
   "toc.smith": "Blacksmith",
-
   "tav.tag": "New social space",
   "tav.title": "The Tavern Opens Its Doors",
   "tav.lead": "A warm new hangout on Dawnhold's east road. Up to <b>50 players</b> can gather in one room — no fighting, no map, just good company.",
@@ -30,7 +26,6 @@
   "tav.l3": "<b>Live bards</b> play tavern songs on stage, take a break, then play again.",
   "tav.l4": "A barkeep behind the counter and <b>Mars</b>, the tabby cat napping on the bar.",
   "tav.l5": "Open to <b>every level</b> — just walk through the glowing ring at the door.",
-
   "dr.tag": "PvP event",
   "dr.title": "A Dragon Over the PvP Isle",
   "dr.lead": "Once per PvP event, at a random moment, a great red dragon sweeps in from the clouds, circles the battle ring with a roar, and lands. Then the real fight begins — monsters, rivals and a raid boss all at once.",
@@ -38,9 +33,8 @@
   "dr.l2": "Die and your damage count resets. Staying alive matters as much as hitting hard.",
   "dr.l3": "Built to need a crowd: a small group can't solo it. Everyone who helps earns <b>boss EXP</b>.",
   "dr.l4": "Track it on the world map and minimap while it flies and where it lands.",
-  "dr.l5": "Bonus: <b>isle monsters now drop Mythics</b> — a 1 in 1,000 chance per item drop, higher than the Gloamwood.",
+  "dr.l5": "Bonus: <b>isle monsters now drop Mythics</b> — more often than in the Gloamwood.",
   "dr.end": "If nobody brings it down before the event ends, the dragon flies away — and takes its Mythic with it.",
-
   "sets.eyebrow": "New loot",
   "sets.title": "10 New Armor Sets",
   "sets.lead": "Two new sets for every class. They drop as top-tier armor with the same power and Gear Score as your current best set — but wear all five pieces and you unlock <b>two themed bonus stats</b> on top of the normal set bonus. Mythic versions keep their look.",
@@ -74,8 +68,7 @@
   "sets.c2t": "New stats panel",
   "sets.c2p": "The inventory now shows your character values in a clear 3×3 grid, with a set banner that lights up when all five pieces are on.",
   "sets.c3t": "Guild sets &amp; dragon jewels",
-  "sets.c3p": "Guild (Oath Vault) sets are <span class=\"up\">5% stronger</span>, and Flame Dragon jewelry now gives noticeably more Gear Score.",
-
+  "sets.c3p": "Guild (Oath Vault) sets are <span class=\"up\">stronger</span>, and Flame Dragon jewelry now gives more Gear Score.",
   "bd.eyebrow": "Bragging rights",
   "bd.title": "Rank Badges",
   "bd.lead": "Reach the top 3 of a leaderboard and a badge appears next to your name above your head — for everyone to see.",
@@ -85,21 +78,18 @@
   "bd.live": "Live top 3",
   "bd.week": "Last week's top 3",
   "bd.note": "Holding more than one? You show your best one. The Gear Score weekly reward is replaced by these badges.",
-
   "va.tag": "Guild &amp; party play",
   "va.title": "Bigger Raids, Clearer Support",
   "va.l1": "<b>Oath Vault now holds 16 players</b> (up from 8). The boss scales with the roster and <b>everyone</b> inside gets a loot roll.",
   "va.l2": "<b>Healer marks:</b> heals, shields, immunity, Consecrated Ground boosts and broken armor now show as small icons above characters — friends and monsters alike.",
   "va.l3": "<b>Party frames show shields</b>, so you can see who is protected at a glance.",
   "va.l4": "A stealthed Assassin now appears as a faint ghost to their own party.",
-  "va.l5": "Warrior, Mage and Healer skills deal <span class=\"up\">+10% damage in PvE</span>.",
-
+  "va.l5": "Warrior, Mage and Healer skills deal <span class=\"up\">more damage in PvE</span>.",
   "sm.tag": "Crafting",
   "sm.title": "Blacksmith Upgrades",
   "sm.l1": "<b>Gold Boost:</b> type in any amount of gold to raise your upgrade chance — the bigger the boost, the better the odds.",
   "sm.l2": "<b>Auto Reforge:</b> pick the stats you want and set a gem budget. The smith rerolls one by one until they appear — and you watch every roll.",
   "sm.l3": "<b>New bonus stats:</b> armor pieces can now roll <b>Armor</b>, and jewelry can roll <b>Cooldown</b>.",
-
   "it.eyebrow": "Shop",
   "it.title": "New Items",
   "it.aegis": "Aegis Wings",
@@ -112,7 +102,6 @@
   "it.vitD": "+Max health for 1 hour, in PvE and PvP.",
   "it.bul": "Scroll of the Bulwark",
   "it.bulD": "+Armor for 1 hour. Buy with gems or gold.",
-
   "qol.eyebrow": "Quality of life",
   "qol.title": "Smaller Things You'll Love",
   "qol.1t": "Chat at the bottom",
@@ -131,13 +120,12 @@
   "qol.7p": "The merchant now offers blue and purple gear in every slot at fixed prices.",
   "qol.8t": "Cheaper Craft Bag",
   "qol.8p": "Craft Bag rentals now cost 500 / 800 / 1,500 gems for 7 / 14 / 30 days.",
-
   "fx.eyebrow": "Under the hood",
   "fx.title": "Balance &amp; Fixes",
   "bal.title": "Balance &amp; Economy",
-  "bal.1": "<b>Monster gold</b> <span class=\"up\">+50%</span> (bosses unchanged).",
+  "bal.1": "<b>Monster gold</b> <span class=\"up\">increased</span> (bosses unchanged).",
   "bal.2": "<b>PvP Isle monsters</b> can now drop Mythic items.",
-  "bal.3": "<b>Mythic upgrades</b> cost twice as much gold.",
+  "bal.3": "<b>Mythic upgrades</b> now cost more gold.",
   "bal.4": "<b>Waypoint teleports</b> now cost gold, scaling with level (1,000 up to 10,000 at Lv. 80).",
   "bal.5": "<b>Potion crafting:</b> only the Supreme Healing Potion recipe remains — 4 sage + 200 gold. The merchant no longer sells sage.",
   "bal.6": "<b>Royal Heart Elixir packs</b> now come in sizes of 25 to 200.",
@@ -154,13 +142,11 @@
   "bug.6": "Inventory name line: bigger name with level and class underneath, badges aligned.",
   "bug.7": "The GM badge is now a small crest next to the name instead of large text above it.",
   "bug.8": "Many smaller fixes and performance improvements.",
-
   "cta.eyebrow": "See you in the Tavern",
   "cta.title": "Update Lootruna Now",
   "cta.text": "Version 0.14.0 is rolling out on Android and iOS. Update, grab your friends and pull up a chair.",
   "store.getit": "Get it on",
   "store.dl": "Download on the",
-
   "foot.notes": "Patch Notes",
   "foot.other": "Other Games",
   "foot.privacy": "Privacy Policy",
