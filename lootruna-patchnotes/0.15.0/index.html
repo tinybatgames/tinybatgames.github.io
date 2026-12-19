@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lootruna 0.15.0 Patch Notes — Guild War | Tiny Bat Games</title>
+  <meta name="description" content="Lootruna 0.15.0: weekly Guild War castle sieges, the Guild Undercroft and Enchanted Forge, a live 50-player Dawnhold, 26 capes, photo mode, a monthly quest, new leaderboards and more.">
+  <meta name="theme-color" content="#14100c">
+  <link rel="canonical" href="https://tinybatgames.com/lootruna-patchnotes/0.15.0/">
+  <link rel="alternate" hreflang="x-default" href="https://tinybatgames.com/lootruna-patchnotes/0.15.0/">
+  <link rel="alternate" hreflang="en" href="https://tinybatgames.com/lootruna-patchnotes/0.15.0/">
+  <link rel="alternate" hreflang="tr" href="https://tinybatgames.com/lootruna-patchnotes/0.15.0/?lang=tr">
+  <link rel="alternate" hreflang="de" href="https://tinybatgames.com/lootruna-patchnotes/0.15.0/?lang=de">
+  <link rel="alternate" hreflang="es" href="https://tinybatgames.com/lootruna-patchnotes/0.15.0/?lang=es">
+  <link rel="alternate" hreflang="pt" href="https://tinybatgames.com/lootruna-patchnotes/0.15.0/?lang=pt">
+  <link rel="alternate" hreflang="pl" href="https://tinybatgames.com/lootruna-patchnotes/0.15.0/?lang=pl">
+  <link rel="alternate" hreflang="ru" href="https://tinybatgames.com/lootruna-patchnotes/0.15.0/?lang=ru">
+  <link rel="alternate" hreflang="ja" href="https://tinybatgames.com/lootruna-patchnotes/0.15.0/?lang=ja">
+  <link rel="alternate" hreflang="ko" href="https://tinybatgames.com/lootruna-patchnotes/0.15.0/?lang=ko">
+  <link rel="alternate" hreflang="zh-Hant" href="https://tinybatgames.com/lootruna-patchnotes/0.15.0/?lang=zh-Hant">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tinybatgames.com/lootruna-patchnotes/0.15.0/?lang=zh-Hans">
+  <link rel="icon" type="image/png" href="../../assets/lootruna/img/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/lootruna/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tiny Bat Games">
+  <meta property="og:title" content="Lootruna 0.15.0 — Guild War">
+  <meta property="og:description" content="Weekly Guild War castle sieges, the Guild Undercroft, a live 50-player town, 26 capes, photo mode and more.">
+  <meta property="og:url" content="https://tinybatgames.com/lootruna-patchnotes/0.15.0/">
+  <meta property="og:image" content="https://tinybatgames.com/assets/lootruna/patch/0.15.0/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" as="image" href="../../assets/lootruna/patch/0.15.0/hero.webp" media="(min-width: 768px)">
+  <link rel="preload" as="image" href="../../assets/lootruna/patch/0.15.0/hero_m.webp" media="(max-width: 767px)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/site.css?v=2">
+
+  <style>
+    /* ---------- Language picker ---------- */
+    .lang-pick { position: relative; display: inline-flex; align-items: center; gap: 8px; color: var(--gold); }
+    .lang-pick select {
+      appearance: none; -webkit-appearance: none; cursor: pointer;
+      background: rgba(20,16,12,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23ffc85a'/%3E%3C/svg%3E") right 10px center no-repeat;
+      color: var(--text); border: 1px solid var(--line-strong); border-radius: 999px;
+      padding: 6px 28px 6px 12px; font: 700 .88rem 'Lato', system-ui, sans-serif;
+    }
+    .lang-pick select:hover, .lang-pick select:focus { border-color: var(--gold); outline: none; }
+    .lang-pick option { background: #1c1610; color: var(--text); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    /* Uzun dillerde (de/ru) menü üst çubuğa sığmıyor → bu sayfada açılır menüye daha geniş ekranda geçilir */
+    @media (max-width: 1180px) {
+      .nav-toggle { display: grid; place-items: center; }
+      .nav-links {
+        position: fixed; top: var(--nav-h); left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        background: rgba(20, 16, 12, 0.97); border-bottom: 1px solid var(--line);
+        padding: 8px 16px 18px; display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 4px; border-bottom: 1px solid rgba(255,200,90,.08); font-size: 1rem; }
+      .nav-links .nav-cta { margin-top: 12px; text-align: center; border-bottom: 0; }
+    }
+    @media (max-width: 1180px) {
+      .lang-pick { padding: 12px 4px; border-bottom: 1px solid rgba(255,200,90,.08); }
+      .lang-pick select { flex: 1; font-size: 1rem; }
+    }
+    /* CJK / Kiril: Cinzel'de bu harfler yok — başlıklar sistem fontuna düşer, büyük harf aralığı daraltılır */
+    html.nolatin h1, html.nolatin h2, html.nolatin h3, html.nolatin .eyebrow, html.nolatin .tag, html.nolatin .ver,
+    html.nolatin .set b, html.nolatin .item b { letter-spacing: .02em; }
+    html.nolatin .pn-hero h1 { line-height: 1.15; }
+
+    /* ---------- Hero ---------- */
+    .pn-hero {
+      position: relative; min-height: 88vh; min-height: 88svh;
+      display: flex; align-items: flex-end;
+      padding: calc(var(--nav-h) + 40px) clamp(16px, 5vw, 64px) clamp(48px, 8vh, 90px);
+      overflow: hidden; isolation: isolate;
+      background: #0d0a07 url('../../assets/lootruna/patch/0.15.0/hero.webp') center / cover no-repeat;
+    }
+    @media (max-width: 767px) {
+      .pn-hero { background-image: url('../../assets/lootruna/patch/0.15.0/hero_m.webp'); min-height: 78svh; }
+    }
+    .pn-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0; transition: opacity 1s ease; }
+    .pn-hero video.ready { opacity: 1; }
+    .pn-hero::after {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(14,10,7,.85) 0%, rgba(14,10,7,.5) 45%, rgba(14,10,7,.05) 80%),
+        linear-gradient(0deg, var(--bg) 0%, rgba(20,16,12,0) 40%),
+        linear-gradient(180deg, rgba(14,10,7,.6) 0%, rgba(14,10,7,0) 22%);
+    }
+    .pn-hero-inner { max-width: 760px; }
+    .ver {
+      display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px;
+      font-family: 'Cinzel', serif; font-weight: 800; letter-spacing: .18em; font-size: .85rem; text-transform: uppercase;
+      color: #1a120a; background: linear-gradient(180deg, #ffd77e, var(--gold-deep));
+      padding: 7px 16px; border-radius: 999px; box-shadow: 0 6px 22px rgba(255,170,60,.35);
+    }
+    .ver small { font-family: 'Lato', sans-serif; font-weight: 700; letter-spacing: .06em; opacity: .75; }
+    .pn-hero h1 {
+      margin: 0; font-weight: 900; line-height: 1.02; letter-spacing: .01em;
+      font-size: clamp(2.5rem, 7vw, 5.2rem);
+      background: linear-gradient(180deg, #fff3cf 0%, var(--gold) 55%, #d98622 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(0,0,0,.7));
+    }
+    .pn-hero p.lead { margin: 20px 0 0; font-size: clamp(1.05rem, 2.2vw, 1.25rem); max-width: 600px; text-shadow: 0 2px 14px rgba(0,0,0,.9); }
+
+    /* ---------- Highlights strip ---------- */
+    .toc {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+      max-width: 1200px; margin: -30px auto 0; padding: 0 clamp(16px, 4vw, 40px); position: relative; z-index: 2;
+    }
+    .toc a {
+      display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+      padding: 16px 10px; border-radius: 14px; text-decoration: none; color: var(--text);
+      background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--line);
+      font-weight: 700; font-size: .92rem; line-height: 1.25;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .toc a:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow); }
+    .toc i { color: var(--gold); font-size: 1.35rem; }
+
+    /* ---------- Feature blocks ---------- */
+    .feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(26px, 4vw, 56px); align-items: center; }
+    .feature.flip { grid-template-columns: 1fr 1.15fr; }
+    .feature.flip .media { order: 2; }
+    .feature h2 { margin: 0 0 14px; font-size: clamp(1.8rem, 3.8vw, 2.6rem); line-height: 1.15; font-weight: 800; }
+    .feature p { color: var(--text-dim); margin: 0 0 14px; }
+    .feature ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .feature li { display: flex; gap: 12px; color: var(--text); }
+    .feature li i { color: var(--gold); margin-top: 5px; width: 18px; text-align: center; flex: none; }
+    .tag {
+      display: inline-block; font-family: 'Cinzel', serif; font-size: .72rem; font-weight: 800; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--ember); margin-bottom: 10px;
+    }
+    .shot {
+      border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow);
+      background: #0d0a07; display: block;
+    }
+    .shot img, .shot video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .thumbs .shot { border-radius: 12px; }
+    .thumbs.two { grid-template-columns: repeat(2, 1fr); }
+    a.shot { transition: transform .25s, border-color .25s; }
+    a.shot:hover { transform: scale(1.015); border-color: var(--line-strong); }
+    .caption { font-size: .85rem; color: var(--text-faint); margin-top: 8px; text-align: center; }
+
+    /* ---------- Sets ---------- */
+    .sets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .set {
+      background: radial-gradient(120% 90% at 50% 0%, rgba(255,200,90,.10), transparent 60%), var(--card);
+      border: 1px solid var(--line); border-radius: 16px; padding: 14px 12px 16px; text-align: center;
+      transition: transform .2s, border-color .2s;
+    }
+    .set:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+    .set img { width: 100%; max-width: 150px; margin: 0 auto 6px; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,.6)); }
+    .set b { display: block; font-family: 'Cinzel', serif; font-size: .98rem; line-height: 1.2; color: var(--text); }
+    .set .cls { display: block; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin: 4px 0 6px; }
+    .set .bonus { font-size: .82rem; color: var(--text-dim); line-height: 1.35; }
+
+    /* ---------- Badges ---------- */
+    .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .badge-col { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 16px; text-align: center; }
+    .badge-col h3 { margin: 0 0 4px; font-size: 1.15rem; }
+    .badge-col p { margin: 0 0 14px; color: var(--text-dim); font-size: .9rem; }
+    .badge-row { display: flex; justify-content: center; gap: 8px; }
+    .badge-row img { width: 31%; max-width: 92px; filter: drop-shadow(0 6px 12px rgba(0,0,0,.6)); }
+
+    /* ---------- Item cards ---------- */
+    .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .item { display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+    .item img { width: 68px; height: 68px; object-fit: contain; flex: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); }
+    .item b { display: block; font-family: 'Cinzel', serif; color: var(--text); font-size: .98rem; }
+    .item span { font-size: .86rem; color: var(--text-dim); line-height: 1.35; }
+
+    /* ---------- QoL cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .card {
+      background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--line);
+      border-radius: 16px; padding: 20px;
+    }
+    .card i.ic { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; font-size: 1.15rem;
+      color: var(--gold); background: rgba(255,200,90,.1); border: 1px solid var(--line); margin-bottom: 12px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--text-dim); font-size: .94rem; line-height: 1.5; }
+
+    /* ---------- Lists ---------- */
+    .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .list-box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 3vw, 30px); }
+    .list-box h3 { margin: 0 0 16px; display: flex; align-items: center; gap: 12px; font-size: 1.3rem; }
+    .list-box h3 i { color: var(--gold); }
+    .list-box ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+    .list-box li { position: relative; padding-left: 22px; color: var(--text-dim); font-size: .96rem; line-height: 1.5; }
+    .list-box li::before { content: ''; position: absolute; left: 3px; top: .62em; width: 7px; height: 7px; transform: rotate(45deg); background: var(--gold-deep); }
+    .list-box li b { color: var(--text); }
+    .up { color: #8fdc7a; font-weight: 700; }
+    .down { color: #ff8a6a; font-weight: 700; }
+
+    /* ---------- CTA ---------- */
+    .pn-cta {
+      position: relative; overflow: hidden; isolation: isolate; text-align: center;
+      padding: clamp(80px, 12vw, 140px) clamp(16px, 4vw, 40px);
+    }
+    .pn-cta > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .pn-cta::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 90% at 50% 50%, rgba(14,10,7,.55), rgba(14,10,7,.92)); }
+    .pn-cta h2 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3.2rem); }
+    .pn-cta p { color: var(--text-dim); margin: 0 auto; max-width: 560px; }
+    .pn-cta .store-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 28px; }
+
+    @media (max-width: 960px) {
+      .feature, .feature.flip { grid-template-columns: 1fr; }
+      .feature.flip .media { order: 0; }
+      .sets { grid-template-columns: repeat(3, 1fr); }
+      .lists { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .sets { grid-template-columns: repeat(2, 1fr); }
+      .badges { grid-template-columns: 1fr; }
+      .toc { grid-template-columns: repeat(2, 1fr); }
+      .thumbs { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a href="../../" class="brand"><img src="../../assets/tbg-logo.webp" alt="" width="38" height="38"><span>Tiny Bat Games</span></a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  <div class="nav-links">
+    <a href="#war" data-i18n="nav.war">Guild War</a>
+    <a href="#undercroft" data-i18n="nav.undercroft">Undercroft</a>
+    <a href="#capes" data-i18n="nav.capes">Capes</a>
+    <a href="#fixes" data-i18n="nav.fixes">Fixes</a>
+    <a href="../../" data-i18n="nav.lootruna">Lootruna</a>
+    <label class="lang-pick"><i class="fas fa-globe" aria-hidden="true"></i><span class="sr" data-i18n="nav.lang">Language</span>
+      <select id="lang" aria-label="Language">
+        <option value="en">English</option>
+        <option value="tr">Türkçe</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+        <option value="pl">Polski</option>
+        <option value="ru">Русский</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="zh-Hant">繁體中文</option>
+        <option value="zh-Hans">简体中文</option>
+      </select>
+    </label>
+    <a href="#download" class="nav-cta" data-i18n="nav.play">Play Free</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="pn-hero" id="top">
+  <div class="pn-hero-inner">
+    <span class="ver"><span data-i18n="hero.ver">Update 0.15.0</span> <small data-i18n="hero.verSub">· Patch Notes</small></span>
+    <h1 data-i18n="hero.title">Guild War</h1>
+    <p class="lead" data-i18n="hero.lead">Storm a castle with your guild, claim the Guild Undercroft as your prize, meet up to 50 heroes in a living Dawnhold, and show off 26 brand-new capes.</p>
+  </div>
+</header>
+
+<!-- ===== HIGHLIGHTS ===== -->
+<nav class="toc" aria-label="Highlights">
+  <a href="#war" class="reveal"><i class="fas fa-chess-rook"></i><span data-i18n="toc.war">Guild War</span></a>
+  <a href="#undercroft" class="reveal"><i class="fas fa-dungeon"></i><span data-i18n="toc.undercroft">Guild Undercroft</span></a>
+  <a href="#town" class="reveal"><i class="fas fa-people-group"></i><span data-i18n="toc.town">Living Dawnhold</span></a>
+  <a href="#capes" class="reveal"><i class="fas fa-vest"></i><span data-i18n="toc.capes">26 Capes</span></a>
+  <a href="#photo" class="reveal"><i class="fas fa-camera"></i><span data-i18n="toc.photo">Photo Mode</span></a>
+  <a href="#monthly" class="reveal"><i class="fas fa-calendar-check"></i><span data-i18n="toc.monthly">Monthly Quest</span></a>
+</nav>
+
+<!-- ===== GUILD WAR ===== -->
+<section class="section" id="war">
+  <div class="wrap feature">
+    <div class="media reveal">
+      <a class="shot" href="../../assets/lootruna/patch/0.15.0/gw_castle.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/gw_castle.webp" alt="The castle with the owning guild's banners on its walls" loading="lazy" width="1600" height="900"></a>
+      <div class="thumbs">
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/gw_gate.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/gw_gate.webp" alt="The broken castle gate" loading="lazy" width="1280" height="720"></a>
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/gw_capture.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/gw_capture.webp" alt="Raising a guild banner at an outpost" loading="lazy" width="1280" height="720"></a>
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/gw_map.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/gw_map.webp" alt="The Guild War map" loading="lazy" width="1280" height="720"></a>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="tag" data-i18n="war.tag">New guild event</span>
+      <h2 data-i18n="war.title">Storm the Castle</h2>
+      <p data-i18n="war.lead">Every week the strongest guilds meet under the walls of one castle. Smash the gate, raise your banner on the keep and hold it until the horn sounds.</p>
+      <ul>
+        <li><i class="fas fa-ranking-star"></i><span data-i18n="war.l1">The <b>top 6 guilds</b> of the weekly guild leaderboard earn a place. Each fields a roster of <b>8 fighters + 3 reserves</b>, picked by the leader and officers.</span></li>
+        <li><i class="fas fa-dungeon"></i><span data-i18n="war.l2"><b>Break the gate</b> to reach the courtyard. The guild holding the castle can repair it — and lock you out again.</span></li>
+        <li><i class="fas fa-flag"></i><span data-i18n="war.l3"><b>Five banners:</b> the castle flag and four outposts. Outposts you hold become your respawn points.</span></li>
+        <li><i class="fas fa-crown"></i><span data-i18n="war.l4">The guild flying its banner over the castle when time runs out <b>wins the war</b>.</span></li>
+        <li><i class="fas fa-map-location-dot"></i><span data-i18n="war.l5">A live war map, a score box and your guild's own banner on every pole and wall you hold.</span></li>
+      </ul>
+      <p style="margin-top:14px" data-i18n="war.end">New guild members must wait 3 days before they can fight. Check the Events panel for the next war.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== UNDERCROFT ===== -->
+<section class="section" id="undercroft">
+  <div class="wrap feature flip">
+    <div class="media reveal">
+      <a class="shot" href="../../assets/lootruna/patch/0.15.0/uc_entrance.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/uc_entrance.webp" alt="The Guild Undercroft entrance in Dawnhold, flying the owner's banners" loading="lazy" width="1600" height="900"></a>
+      <div class="thumbs">
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/uc_floor2.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/uc_floor2.webp" alt="The frozen second floor" loading="lazy" width="1280" height="720"></a>
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/uc_floor3.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/uc_floor3.webp" alt="The rune depths of the third floor" loading="lazy" width="1280" height="720"></a>
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/uc_forge.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/uc_forge.webp" alt="The Enchanted Forge" loading="lazy" width="1280" height="720"></a>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="tag" data-i18n="uc.tag">The winner's prize</span>
+      <h2 data-i18n="uc.title">The Guild Undercroft</h2>
+      <p data-i18n="uc.lead">The guild that wins the war owns the Undercroft beneath Dawnhold until the next one. Its entrance flies the owner's banner for the whole town to see.</p>
+      <ul>
+        <li><i class="fas fa-stairs"></i><span data-i18n="uc.l1"><b>Three hunting floors</b> for Lv. 1–45, 45–80 and 80–90, packed with monster groups that keep coming back.</span></li>
+        <li><i class="fas fa-arrow-trend-up"></i><span data-i18n="uc.l2"><b>Bonus EXP</b> on every floor, and a <span class="up">better Mythic chance</span> on the deepest one.</span></li>
+        <li><i class="fas fa-hammer"></i><span data-i18n="uc.l3"><b>The Enchanted Forge:</b> upgrade gear with <b>no materials</b> and a <span class="up">higher chance of success</span>.</span></li>
+        <li><i class="fas fa-hourglass-half"></i><span data-i18n="uc.l4">Each account can spend <b>one hour a day</b> inside — make it count.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== TOWN ===== -->
+<section class="section" id="town">
+  <div class="wrap feature">
+    <div class="media reveal">
+      <a class="shot" href="../../assets/lootruna/patch/0.15.0/town.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/town.webp" alt="Dawnhold town square" loading="lazy" width="1280" height="720"></a>
+      <div class="thumbs two">
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/lair_queue.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/lair_queue.webp" alt="The Dragon's Lair group finder box" loading="lazy" width="1280" height="720"></a>
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/riding.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/riding.webp" alt="Riding skills at the Stables" loading="lazy" width="1280" height="720"></a>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="tag" data-i18n="tw.tag">Play together</span>
+      <h2 data-i18n="tw.title">Dawnhold Comes Alive</h2>
+      <p data-i18n="tw.lead">Walk into town and it is full of heroes. Up to <b>50 players</b> now share Dawnhold automatically — no room to open, nothing to set up.</p>
+      <ul>
+        <li><i class="fas fa-user-group"></i><span data-i18n="tw.l1"><b>Party up on the spot:</b> invite someone you meet in town and you head out together.</span></li>
+        <li><i class="fas fa-dragon"></i><span data-i18n="tw.l2"><b>Dragon's Lair Group Finder:</b> queue alone or with your party. The leader starts when enough heroes have gathered.</span></li>
+        <li><i class="fas fa-horse"></i><span data-i18n="tw.l3"><b>Riding skills:</b> train Speed and Capacity at the Stables for faster mounts and extra bag slots.</span></li>
+        <li><i class="fas fa-calendar-days"></i><span data-i18n="tw.l4">Join every event straight from the <b>Events panel</b>, wherever you are.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== CAPES ===== -->
+<section class="section" id="capes">
+  <div class="wrap feature flip">
+    <div class="media reveal">
+      <a class="shot" href="../../assets/lootruna/patch/0.15.0/capes_lineup.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/capes_lineup.webp" alt="Heroes wearing the enchanted capes" loading="lazy" width="1600" height="900"></a>
+      <div class="thumbs">
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/cape_phoenix.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/cape_phoenix.webp" alt="Phoenix Mantle" loading="lazy" width="1280" height="720"></a>
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/cape_magma.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/cape_magma.webp" alt="Magmaheart Cloak" loading="lazy" width="1280" height="720"></a>
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/cape_rime.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/cape_rime.webp" alt="Rimeveil Cloak" loading="lazy" width="1280" height="720"></a>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="tag" data-i18n="cp.tag">New cosmetic slot</span>
+      <h2 data-i18n="cp.title">26 Capes for Every Hero</h2>
+      <p data-i18n="cp.lead">Capes are now their own cosmetic. Pick the one you like, wear it on any class, and keep it forever.</p>
+      <ul>
+        <li><i class="fas fa-palette"></i><span data-i18n="cp.l1"><b>Plain</b> capes in classic colors — buy them with gems or gold.</span></li>
+        <li><i class="fas fa-shapes"></i><span data-i18n="cp.l2"><b>Patterned</b> capes with two-tone stripes, crests and borders.</span></li>
+        <li><i class="fas fa-wand-magic-sparkles"></i><span data-i18n="cp.l3"><b>Enchanted</b> capes with unique cuts and living effects: fire, lightning, frost, starlight and more.</span></li>
+        <li><i class="fas fa-dove"></i><span data-i18n="cp.l4">Capes and wings show <b>together</b>. Find them in the Shop under Extra.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:26px">
+    <div class="sets nine">
+      <div class="set reveal"><img src="../../assets/lootruna/patch/0.15.0/cape_i_phoenix.webp" alt="" loading="lazy" width="256" height="256"><b data-i18n="cape.phoenix">Phoenix Mantle</b></div>
+      <div class="set reveal"><img src="../../assets/lootruna/patch/0.15.0/cape_i_storm.webp" alt="" loading="lazy" width="256" height="256"><b data-i18n="cape.storm">Stormcaller Cloak</b></div>
+      <div class="set reveal"><img src="../../assets/lootruna/patch/0.15.0/cape_i_nebula.webp" alt="" loading="lazy" width="256" height="256"><b data-i18n="cape.nebula">Nebula Cloak</b></div>
+      <div class="set reveal"><img src="../../assets/lootruna/patch/0.15.0/cape_i_lich.webp" alt="" loading="lazy" width="256" height="256"><b data-i18n="cape.lich">Lich's Tatters</b></div>
+      <div class="set reveal"><img src="../../assets/lootruna/patch/0.15.0/cape_i_rune.webp" alt="" loading="lazy" width="256" height="256"><b data-i18n="cape.rune">Runeweaver Cloak</b></div>
+      <div class="set reveal"><img src="../../assets/lootruna/patch/0.15.0/cape_i_rime.webp" alt="" loading="lazy" width="256" height="256"><b data-i18n="cape.rime">Rimeveil Cloak</b></div>
+      <div class="set reveal"><img src="../../assets/lootruna/patch/0.15.0/cape_i_magma.webp" alt="" loading="lazy" width="256" height="256"><b data-i18n="cape.magma">Magmaheart Cloak</b></div>
+      <div class="set reveal"><img src="../../assets/lootruna/patch/0.15.0/cape_i_umbral.webp" alt="" loading="lazy" width="256" height="256"><b data-i18n="cape.umbral">Umbral Shroud</b></div>
+      <div class="set reveal"><img src="../../assets/lootruna/patch/0.15.0/cape_i_opal.webp" alt="" loading="lazy" width="256" height="256"><b data-i18n="cape.opal">Opaline Mantle</b></div>
+    </div>
+    <p class="caption reveal" data-i18n="cp.note">Armor sets no longer carry a cape of their own — your cape is now your choice.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== PHOTO MODE ===== -->
+<section class="section" id="photo">
+  <div class="wrap feature">
+    <div class="media reveal">
+      <a class="shot" href="../../assets/lootruna/patch/0.15.0/photo.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/photo.webp" alt="A hero up close in photo mode" loading="lazy" width="1280" height="720"></a>
+      <div class="thumbs two">
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/photo_dance.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/photo_dance.webp" alt="Dancing in photo mode" loading="lazy" width="1280" height="720"></a>
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/dance.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/dance.webp" alt="Dancing in the Tavern" loading="lazy" width="1280" height="720"></a>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="tag" data-i18n="ph.tag">Just for fun</span>
+      <h2 data-i18n="ph.title">Photo Mode &amp; Dance</h2>
+      <ul>
+        <li><i class="fas fa-camera"></i><span data-i18n="ph.l1"><b>Photo mode:</b> tap the camera button by the minimap (F10 on PC). The whole interface disappears and the camera is yours.</span></li>
+        <li><i class="fas fa-arrows-rotate"></i><span data-i18n="ph.l2">Spin around your hero, zoom in close and drop down to eye level for the perfect shot.</span></li>
+        <li><i class="fas fa-sliders"></i><span data-i18n="ph.l3">Show or hide names, make your hero face the camera, or strike up a dance.</span></li>
+        <li><i class="fas fa-music"></i><span data-i18n="ph.l4"><b>Dance</b> in the Tavern with the new dance button — everyone around sees it.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== MONTHLY + LEADERBOARDS ===== -->
+<section class="section" id="monthly">
+  <div class="wrap feature flip">
+    <div class="media reveal">
+      <a class="shot" href="../../assets/lootruna/patch/0.15.0/monthly.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/monthly.webp" alt="The Monthly Quest tab on the Quest Board" loading="lazy" width="1280" height="720"></a>
+      <div class="thumbs two">
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/lb_level.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/lb_level.webp" alt="The highest level leaderboard" loading="lazy" width="1280" height="720"></a>
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/flags.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/flags.webp" alt="Choosing a flag in Settings" loading="lazy" width="1280" height="720"></a>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="tag" data-i18n="mq.tag">Long-term goals</span>
+      <h2 data-i18n="mq.title">Monthly Quest &amp; New Leaderboards</h2>
+      <ul>
+        <li><i class="fas fa-calendar-check"></i><span data-i18n="mq.l1"><b>Monthly Quest:</b> over 30 days, see 50 Fishing Festivals, 50 Sieges and 50 Mount Races through to the end. Progress is shared by all your heroes.</span></li>
+        <li><i class="fas fa-gift"></i><span data-i18n="mq.l2">The reward: a <b>Mythic Chest</b>, 1,000 gems and 5,000,000 gold.</span></li>
+        <li><i class="fas fa-trophy"></i><span data-i18n="mq.l3"><b>New leaderboards:</b> highest level, most monsters slain, and the best Gear Score of each class.</span></li>
+        <li><i class="fas fa-handshake-angle"></i><span data-i18n="mq.l4"><b>PvP Score:</b> assists now count next to kills, so healers and supports can climb too. PvP events show kills, deaths and assists.</span></li>
+        <li><i class="fas fa-flag"></i><span data-i18n="mq.l5">Pick the <b>flag</b> shown next to your name in Settings.</span></li>
+      </ul>
+      <p style="margin-top:14px" data-i18n="mq.end">Leaderboards are now all about glory: weekly leaderboard prizes are retired, and the top 3 wear their rank badges instead.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== GATHERING ===== -->
+<section class="section" id="craft">
+  <div class="wrap feature">
+    <div class="media reveal">
+      <a class="shot" href="../../assets/lootruna/patch/0.15.0/sickle.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/sickle.webp" alt="Gathering herbs with the Golden Hand Sickle" loading="lazy" width="1600" height="900"></a>
+      <div class="thumbs two">
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/rune_split.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/rune_split.webp" alt="Splitting a rune at the blacksmith" loading="lazy" width="1280" height="720"></a>
+        <a class="shot" href="../../assets/lootruna/patch/0.15.0/bazaar_tier.webp" target="_blank"><img src="../../assets/lootruna/patch/0.15.0/bazaar_tier.webp" alt="The Bazaar tier filter" loading="lazy" width="1280" height="720"></a>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="tag" data-i18n="cr.tag">Gathering &amp; crafting</span>
+      <h2 data-i18n="cr.title">Sickles, Runes and the Bazaar</h2>
+      <ul>
+        <li><i class="fas fa-seedling"></i><span data-i18n="cr.l1"><b>Hand Sickle:</b> herbs are now gathered with a sickle. Every existing hero receives one for free; new heroes buy theirs from the Crafter.</span></li>
+        <li><i class="fas fa-code-branch"></i><span data-i18n="cr.l2"><b>Rune splitting:</b> break an upgraded rune back into two runes of the level below, free of charge.</span></li>
+        <li><i class="fas fa-bag-shopping"></i><span data-i18n="cr.l3"><b>Runes fit in the Craft Bag</b>, and fusing finds them there too.</span></li>
+        <li><i class="fas fa-filter"></i><span data-i18n="cr.l4"><b>Bazaar tier filter:</b> browse only top-tier gear, or any tier you need.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEW ITEMS ===== -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="it.eyebrow">Items</p>
+      <h2 data-i18n="it.title">New Items</h2>
+    </div>
+    <div class="items">
+      <div class="item reveal"><img src="../../assets/lootruna/patch/0.15.0/tool_sickle.webp" alt="" loading="lazy" width="256" height="256"><div><b data-i18n="it.sickle">Hand Sickle</b><span data-i18n="it.sickleD">Needed to gather herbs. Sold by the Crafter for gold.</span></div></div>
+      <div class="item reveal"><img src="../../assets/lootruna/patch/0.15.0/tool_sickle_gold.webp" alt="" loading="lazy" width="256" height="256"><div><b data-i18n="it.gsickle">Golden Hand Sickle</b><span data-i18n="it.gsickleD">Gathers faster and sometimes finds an extra herb.</span></div></div>
+      <div class="item reveal"><img src="../../assets/lootruna/patch/0.15.0/mythic_chest.webp" alt="" loading="lazy" width="256" height="256"><div><b data-i18n="it.chest">Mythic Chest</b><span data-i18n="it.chestD">Holds a random Mythic item. From the Monthly Quest and the Fishing Festival.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== QOL ===== -->
+<section class="section" id="qol">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="qol.eyebrow">Quality of life</p>
+      <h2 data-i18n="qol.title">Smaller Things You'll Love</h2>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><i class="ic fas fa-bullhorn"></i><h3 data-i18n="qol.1t">War Cry taunts bosses</h3><p data-i18n="qol.1p">The Warrior's War Cry now pulls a boss's attention for a few seconds — real tanking at last.</p></div>
+      <div class="card reveal"><i class="ic fas fa-fish"></i><h3 data-i18n="qol.2t">Mythic Chest at the Festival</h3><p data-i18n="qol.2p">Any catch at the Fishing Festival has a small chance to be a Mythic Chest — at most one per festival, with bonus points for the lucky angler.</p></div>
+      <div class="card reveal"><i class="ic fas fa-coins"></i><h3 data-i18n="qol.3t">Hex Coins from isle monsters</h3><p data-i18n="qol.3p">Every monster you defeat on the PvP Isle during the PvP event now gives a Hex Coin.</p></div>
+      <div class="card reveal"><i class="ic fas fa-hand-holding-medical"></i><h3 data-i18n="qol.4t">Healers in the Siege draw</h3><p data-i18n="qol.4p">Healers who keep their allies alive in the boss phase now enter the Siege's Mythic draw too.</p></div>
+      <div class="card reveal"><i class="ic fas fa-people-arrows"></i><h3 data-i18n="qol.5t">Border War parties</h3><p data-i18n="qol.5p">When teams are drawn, each team is placed into parties automatically. Team balancing works exactly as before.</p></div>
+      <div class="card reveal"><i class="ic fas fa-id-badge"></i><h3 data-i18n="qol.6t">Unique hero names</h3><p data-i18n="qol.6p">New heroes and renames can no longer take a name that is already in use.</p></div>
+      <div class="card reveal"><i class="ic fas fa-list-ul"></i><h3 data-i18n="qol.7t">Clearer player list</h3><p data-i18n="qol.7p">Class and level stand out in the room and event player lists.</p></div>
+      <div class="card reveal"><i class="ic fas fa-flask"></i><h3 data-i18n="qol.8t">Royal Heart Elixir for gold</h3><p data-i18n="qol.8p">Royal Heart Elixir packs can now be bought with gold as well as gems.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== BALANCE + FIXES ===== -->
+<section class="section" id="fixes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="fx.eyebrow">Under the hood</p>
+      <h2 data-i18n="fx.title">Balance &amp; Fixes</h2>
+    </div>
+    <div class="lists">
+      <div class="list-box reveal">
+        <h3><i class="fas fa-scale-balanced"></i><span data-i18n="bal.title">Balance &amp; Economy</span></h3>
+        <ul>
+          <li data-i18n="bal.1"><b>Gloamwood monsters</b> give <span class="up">more EXP</span>; its dungeon bosses and world boss give even more.</li>
+          <li data-i18n="bal.2"><b>NPC quests</b> give <span class="up">more EXP</span> — leveling a new hero is faster.</li>
+          <li data-i18n="bal.3"><b>Delivery quests are gone:</b> they are now hunting quests. Mandrake Extract, Sabertooth Fang and Cured Bear Pelt no longer drop.</li>
+          <li data-i18n="bal.4"><b>The Isle Dragon</b> has <span class="down">less health</span>, takes more damage, and stays where it lands.</li>
+          <li data-i18n="bal.5"><b>The Siege boss</b> can no longer be dragged around the field.</li>
+          <li data-i18n="bal.6"><b>Combat scrolls</b> have new gold prices: 15M / 30M / 50M. Gem prices are unchanged.</li>
+          <li data-i18n="bal.7"><b>Rune fusing</b> has new fixed gold costs for Epic and Legendary runes.</li>
+          <li data-i18n="bal.8"><b>Iron ore</b> now comes mainly from mining; monsters drop less of it.</li>
+          <li data-i18n="bal.9"><b>Level leaderboard ties</b> are broken by Gear Score.</li>
+        </ul>
+      </div>
+      <div class="list-box reveal">
+        <h3><i class="fas fa-screwdriver-wrench"></i><span data-i18n="bug.title">Fixes &amp; Polish</span></h3>
+        <ul>
+          <li data-i18n="bug.1">Hero names that showed up blank are replaced with the class name. You can pick a new one with a rename.</li>
+          <li data-i18n="bug.2">The flag picker in Settings is now a tidy, scrollable list.</li>
+          <li data-i18n="bug.3">The camera reset button is smaller and no longer looks like the photo mode button.</li>
+          <li data-i18n="bug.4">Terms of Use and Privacy Policy are linked from Settings and the hero creation screen.</li>
+          <li data-i18n="bug.5">The old PvP portal in Dawnhold made way for the Guild Undercroft entrance.</li>
+          <li data-i18n="bug.6">Many smaller fixes and performance improvements.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOWNLOAD ===== -->
+<section class="pn-cta" id="download">
+  <img src="../../assets/lootruna/patch/0.15.0/cta.webp" alt="" loading="lazy" width="1600" height="900">
+  <div class="reveal">
+    <p class="eyebrow" data-i18n="cta.eyebrow">See you at the castle gate</p>
+    <h2 data-i18n="cta.title">Update Lootruna Now</h2>
+    <p data-i18n="cta.text">Version 0.15.0 is rolling out on Android and iOS. Update, rally your guild and take the castle.</p>
+    <div class="store-row">
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.tinybatgames.lootrunarpg" target="_blank" rel="noopener">
+        <i class="fab fa-google-play"></i><span><small data-i18n="store.getit">Get it on</small><b>Google Play</b></span>
+      </a>
+      <a class="store" href="https://apps.apple.com/app/id6825359435" target="_blank" rel="noopener">
+        <i class="fab fa-apple"></i><span><small data-i18n="store.dl">Download on the</small><b>App Store</b></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="contact">
+  <a href="../../" class="brand"><img src="../../assets/tbg-logo.webp" alt="" width="38" height="38" loading="lazy"><span>Tiny Bat Games</span></a>
+  <div class="footer-links">
+    <a href="../../" data-i18n="nav.lootruna">Lootruna</a>
+    <a href="../" data-i18n="foot.notes">Patch Notes</a>
+    <a href="../../other-games/" data-i18n="foot.other">Other Games</a>
+    <a href="../../privacy-policy/" data-i18n="foot.privacy">Privacy Policy</a>
+    <a href="mailto:tinybatgames@gmail.com" data-i18n="foot.contact">Contact</a>
+  </div>
+  <div class="socials">
+    <a href="https://play.google.com/store/apps/details?id=com.tinybatgames.lootrunarpg" title="Lootruna on Google Play" aria-label="Google Play"><i class="fab fa-google-play"></i></a>
+    <a href="https://apps.apple.com/app/id6825359435" title="Lootruna on the App Store" aria-label="App Store"><i class="fab fa-apple"></i></a>
+    <a href="mailto:tinybatgames@gmail.com" title="Contact Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+  </div>
+  <p class="copyright">© <span id="year">2026</span> Tiny Bat Games. <span data-i18n="foot.rights">All rights reserved.</span></p>
+</footer>
+
+<script src="../../assets/site.js?v=2" defer></script>
+<script>
+  (function () {
+    var conn = navigator.connection || {};
+    var lite = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hero = document.querySelector('.pn-hero video');
+    if (hero && !lite && !reduced && window.matchMedia('(min-width: 768px)').matches) {
+      hero.src = hero.dataset.src;
+      hero.addEventListener('playing', function () { hero.classList.add('ready'); }, { once: true });
+      var p = hero.play(); if (p && p.catch) p.catch(function () {});
+    }
+    if (reduced || lite) {
+      document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+    }
+  })();
+
+  /* ---------- Languages: ?lang= > saved choice > browser language > English ---------- */
+  (function () {
+    var LANGS = ['en', 'tr', 'de', 'es', 'pt', 'pl', 'ru', 'ja', 'ko', 'zh-Hant', 'zh-Hans'];
+    var NOLATIN = { ru: 1, ja: 1, ko: 1, 'zh-Hant': 1, 'zh-Hans': 1 };
+    var pick = document.getElementById('lang');
+    var cache = {};
+    var store = { get: function () { try { return localStorage.getItem('pn_lang'); } catch (e) { return null; } },
+                  set: function (v) { try { localStorage.setItem('pn_lang', v); } catch (e) {} } };
+
+    function norm(code) {
+      if (!code) return null;
+      code = String(code);
+      if (LANGS.indexOf(code) >= 0) return code;
+      var c = code.toLowerCase();
+      if (c.indexOf('zh') === 0) return /hant|tw|hk|mo/.test(c) ? 'zh-Hant' : 'zh-Hans';
+      c = c.split('-')[0];
+      return LANGS.indexOf(c) >= 0 ? c : null;
+    }
+    function detect() {
+      var q = norm(new URLSearchParams(location.search).get('lang'));
+      if (q) return q;
+      var s = norm(store.get());
+      if (s) return s;
+      var list = navigator.languages || [navigator.language];
+      for (var i = 0; i < list.length; i++) { var n = norm(list[i]); if (n) return n; }
+      return 'en';
+    }
+    function apply(dict, lang) {
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var v = dict[el.getAttribute('data-i18n')];
+        if (v != null) el.innerHTML = v;
+      });
+      var dec = document.createElement('textarea');
+      var plain = function (s) { dec.innerHTML = s; return dec.value; };   // &amp; gibi varlıkları düz metne çevir
+      if (dict['meta.title']) document.title = plain(dict['meta.title']);
+      var d = document.querySelector('meta[name="description"]');
+      if (d && dict['meta.desc']) d.setAttribute('content', plain(dict['meta.desc']));
+      document.documentElement.lang = lang;
+      document.documentElement.classList.toggle('nolatin', !!NOLATIN[lang]);
+      if (pick) pick.value = lang;
+    }
+    function load(lang) {
+      if (cache[lang]) { apply(cache[lang], lang); return; }
+      fetch('i18n/' + lang + '.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) { cache[lang] = d; apply(d, lang); })
+        .catch(function () { if (lang !== 'en') load('en'); });
+    }
+
+    var first = detect();
+    if (pick) {
+      pick.value = first;
+      pick.addEventListener('change', function () {
+        var l = pick.value;
+        store.set(l);
+        var u = new URL(location.href);
+        if (l === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+        load(l);
+      });
+    }
+    if (first !== 'en') load(first);
+  })();
+</script>
+</body>
+</html>
