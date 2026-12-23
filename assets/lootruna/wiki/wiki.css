@@ -1,0 +1,131 @@
+/* Lootruna Wiki: site.css üstüne. Kaynak: lootrunarpg/Tools/Wiki/wiki.css (build_wiki.py kopyalar) */
+.wiki .shell { max-width: 1320px; margin: 0 auto; padding: calc(var(--nav-h) + 26px) clamp(16px, 3vw, 32px) 60px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 38px; }
+.wiki main { min-width: 0; }
+.wiki h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; margin: 4px 0 18px; }
+.wiki h2 { font-size: 1.45rem; color: var(--gold); margin: 42px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); overflow: hidden; scroll-margin-top: 90px; }
+.wiki h3 { font-size: 1.1rem; margin: 26px 0 8px; scroll-margin-top: 90px; }
+.wiki h3 small { font: 400 .85rem Lato, sans-serif; color: var(--text-dim); margin-left: 8px; }
+.wiki li { margin: 5px 0; }
+.wiki main a { text-decoration: none; }
+.wiki main a:hover { text-decoration: underline; }
+.wiki :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.lead { font-size: 1.12rem; color: var(--text); margin-top: 0; }
+.crumbs { font-size: .88rem; color: var(--text-dim); margin: 0; }
+.ver { clear: both; margin-top: 46px; font-size: .88rem; color: var(--text-dim); }
+
+/* arama */
+.find { position: relative; flex: 1; max-width: 460px; }
+.find input { width: 100%; height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: #0f0c09; color: var(--text); font: 400 1rem Lato, sans-serif; }
+.find input::placeholder { color: var(--text-dim); }
+#hits { position: absolute; top: 48px; left: 0; right: 0; background: var(--card); border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: var(--shadow); max-height: 60vh; overflow: auto; display: none; }
+#hits.on { display: block; }
+#hits a { display: flex; align-items: center; gap: 12px; padding: 8px 14px; color: var(--text); text-decoration: none; }
+#hits a small { margin-left: auto; color: var(--text-dim); }
+#hits a:hover, #hits a.sel { background: var(--card-2); color: var(--gold); }
+#hits img { width: 32px; height: 32px; object-fit: contain; }
+#hits p { margin: 0; padding: 14px; color: var(--text-dim); }
+
+/* dil seçici */
+.lang { position: relative; margin-left: auto; }
+.lang summary { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 10px; cursor: pointer; list-style: none; color: var(--text-dim); white-space: nowrap; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover, .lang[open] summary { color: var(--gold); }
+.lang div { position: absolute; right: 0; top: 48px; width: 190px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: var(--shadow); padding: 6px 0; max-height: 75vh; overflow: auto; }
+.lang div a { display: block; padding: 9px 16px; color: var(--text); text-decoration: none; }
+.lang div a:hover { background: var(--card-2); } .lang div a.on { color: var(--gold); font-weight: 700; }
+/* Cinzel/Lato'da harfi olmayan diller */
+html:lang(ru) .wiki, html:lang(ru) .wiki input { font-family: 'Noto Sans', sans-serif; }
+html:lang(ru) .wiki :is(h1, h2, h3, .brand, .info > b) { font-family: 'Noto Serif', serif; }
+html:lang(ja) .wiki, html:lang(ja) .wiki :is(input, h1, h2, h3, h3 small, .brand, .info > b) { font-family: 'Noto Sans JP', sans-serif; }
+html:lang(ko) .wiki, html:lang(ko) .wiki :is(input, h1, h2, h3, h3 small, .brand, .info > b) { font-family: 'Noto Sans KR', sans-serif; word-break: keep-all; }
+html:lang(zh-Hant) .wiki, html:lang(zh-Hant) .wiki :is(input, h1, h2, h3, h3 small, .brand, .info > b) { font-family: 'Noto Sans TC', sans-serif; }
+html:lang(zh-Hans) .wiki, html:lang(zh-Hans) .wiki :is(input, h1, h2, h3, h3 small, .brand, .info > b) { font-family: 'Noto Sans SC', sans-serif; }
+
+/* yan menü */
+.side { position: sticky; top: calc(var(--nav-h) + 22px); align-self: start; max-height: calc(100vh - var(--nav-h) - 40px); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; font-size: .95rem; }
+.side summary, .side .solo { display: block; padding: 5px 4px; line-height: 28px; font-weight: 700; color: var(--text); cursor: pointer; text-decoration: none; list-style: none; }
+.side summary img, .side .solo img { display: inline-block; width: 28px; height: 28px; object-fit: contain; border-radius: 6px; vertical-align: middle; margin-right: 10px; }
+.wiki .brand img { border-radius: 9px; }
+.side summary::-webkit-details-marker { display: none; }
+.side summary { display: flex !important; align-items: center; line-height: 1.3 !important; }
+.side summary img { flex: none; }
+.side summary::after { content: '+'; margin-left: auto; padding-left: 8px; color: var(--text-dim); }
+.side details[open] summary::after { content: '−'; }
+.side details a { display: block; padding: 5px 4px 5px 42px; color: var(--text-dim); text-decoration: none; }
+.side a:hover, .side a.on { color: var(--gold); }
+
+/* bilgi kutusu, içindekiler */
+.info { float: right; width: 280px; margin: 0 0 20px 28px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.info > img { width: 100%; max-height: 260px; object-fit: contain; border-radius: 10px; margin-bottom: 12px; }
+.info > b { display: block; text-align: center; font: 700 1.1rem Cinzel, serif; margin-bottom: 10px; }
+.info dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0; font-size: .95rem; }
+.info dt { color: var(--text-dim); } .info dd { margin: 0; }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 12px 0; margin: 18px 0; font-size: .95rem; overflow: hidden; }
+.toc b { width: 100%; color: var(--text-dim); font-size: .88rem; }
+.hero { width: 100%; max-height: 360px; object-fit: cover; border-radius: var(--radius); margin-bottom: 22px; }
+
+/* tablolar */
+.tw { overflow-x: auto; margin: 14px 0; }
+.wiki table { border-collapse: collapse; width: 100%; font-size: .97rem; }
+.wiki main > table { margin: 14px 0; }
+.wiki th { text-align: left; color: var(--text-dim); font-size: .88rem; padding: 8px 12px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+.wiki td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; font-variant-numeric: tabular-nums; }
+.ic { width: 34px; height: 34px; object-fit: contain; display: inline-block; vertical-align: middle; margin-right: 8px; }
+.il { white-space: nowrap; }
+
+/* kartlar */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin: 14px 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; color: var(--text); display: flex; flex-direction: column; align-items: center; }
+a.card:hover { border-color: var(--gold); text-decoration: none !important; }
+.card img { width: 96px; height: 96px; object-fit: contain; margin-bottom: 8px; }
+.card b { line-height: 1.25; } .card small { color: var(--text-dim); margin-top: 3px; line-height: 1.3; }
+.small .cards { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); } .small .card img { width: 56px; height: 56px; }
+.wide .cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.wide .card { padding: 0 0 14px; overflow: hidden; } .wide .card img { width: 100%; height: 140px; object-fit: cover; }
+.heroes .cards { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } .heroes .card img { width: 100%; height: 220px; }
+
+.skill, .comp { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.skill img { width: 64px; height: 64px; border-radius: 12px; flex: none; }
+.comp img { width: 96px; height: 96px; object-fit: contain; border-radius: 12px; flex: none; }
+.skill h3, .comp h3 { margin: 0 0 4px; } .skill p, .comp p { margin: 0 0 4px; } .skill small, .comp small { color: var(--text-dim); font-size: .9rem; }
+.skill em { font: 700 .8rem Lato, sans-serif; color: var(--ember); margin-left: 8px; }
+
+.q { border-bottom: 1px solid var(--line); padding: 4px 0; scroll-margin-top: 90px; }
+.q summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 10px 4px; cursor: pointer; }
+.q summary b { flex: 1 1 200px; } .q summary span { flex: 2 1 280px; } .q summary small { color: var(--text-dim); }
+.q .il { white-space: normal; } .q p { margin: 6px 4px 10px; }
+.note { background: var(--card-2); border: 1px solid var(--line-strong); border-radius: 12px; padding: 14px 18px; margin: 18px 0; overflow: hidden; }
+.note.warn { border-color: rgba(255, 122, 61, .6); }
+.wiki blockquote { margin: 14px 0; font-style: italic; color: var(--text-dim); }
+.wiki figure { margin: 20px 0; } .wiki figure img { width: 100%; border-radius: var(--radius); }
+.wiki figure.map img { max-height: 620px; object-fit: contain; } .wiki figure.tall img { width: auto; max-height: 440px; }
+.wiki figcaption { font-size: .88rem; color: var(--text-dim); margin-top: 6px; }
+.badges { display: flex; gap: 18px; } .badges img { width: 84px; }
+.r0 { color: #cfc6b4; } .r1 { color: #7ddc6a; } .r2 { color: #6ab4ff; } .r3 { color: #c98bff; } .r4 { color: #ffa64a; } .r5 { color: #ff6b6b; }
+.rar { display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 700; font-size: 1.05rem; }
+.navbox { clear: both; margin-top: 50px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; font-size: .95rem; }
+.navbox b { display: block; margin-bottom: 6px; } .navbox span { color: var(--text-dim); }
+
+/* ana sayfa */
+.home { position: relative; border-radius: var(--radius); overflow: hidden; }
+.home img { width: 100%; height: 300px; object-fit: cover; }
+.home div { position: absolute; inset: auto 0 0 0; padding: 70px 28px 20px; background: linear-gradient(transparent, rgba(15, 12, 9, .94)); }
+.home h1 { margin: 0 0 6px; } .home p { margin: 0; max-width: 60ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin: 22px 0; }
+.tiles a { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: var(--text); font-weight: 700; text-align: center; }
+.tiles a:hover { border-color: var(--gold); text-decoration: none; } .tiles img { width: 64px; height: 64px; object-fit: contain; }
+.cols { columns: 220px; padding-left: 20px; }
+
+@media (max-width: 860px) {
+  .wiki .shell { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--nav-h) + 16px); }
+  .wiki .side { display: none; position: static; max-height: none; }
+  .wiki .side.open { display: block; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+  .wiki .nav { gap: 10px; } .wiki .brand span, .lang summary span { display: none; } .lang { margin-left: 0; }
+  .wiki .side summary, .wiki .side .solo { padding: 11px 4px; } .wiki .side details a { padding: 10px 4px 10px 42px; }
+  .info { float: none; width: auto; margin: 0 0 20px; }
+  .il { white-space: normal; } .home img { height: 240px; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 9px; } .card { padding: 10px 6px; font-size: .92rem; } .card img { width: 76px; height: 76px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; } .tiles a { padding: 12px 6px; font-size: .9rem; line-height: 1.25; } .tiles img { width: 50px; height: 50px; }
+  .wide .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wide .card img { height: 100px; }
+  .wiki td, .wiki th { padding: 8px; }
+}
