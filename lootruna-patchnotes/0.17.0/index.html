@@ -319,6 +319,44 @@
     .cos:hover { transform: translateY(-2px); border-color: var(--line-strong); }
     .cos.on { border-color: var(--gold); color: var(--gold); }
 
+    /* ---------- Sınıf statları ---------- */
+    @media (min-width: 900px) { .toc { grid-template-columns: repeat(4, 1fr); } }
+    .cls-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .cls { display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); text-align: center; box-shadow: var(--shadow);
+      background: radial-gradient(75% 48% at 50% 34%, color-mix(in srgb, var(--g) 42%, transparent), transparent 80%), linear-gradient(180deg, #2b231c, #17120d); }
+    .cls > img { width: 100%; height: 300px; object-fit: contain; padding: 18px 8px 0; filter: drop-shadow(0 12px 18px rgba(0,0,0,.55)); }
+    .cls > div { padding: 14px 12px 22px; }
+    .cls h3 { margin: 0 0 10px; font-size: 1.3rem; }
+    .cls b { display: block; font-size: 1.18rem; line-height: 1.35; color: #a5ec90; }
+    .cls b i { font-size: .95rem; margin-right: 8px; }
+    .caps { margin-top: 20px; padding: clamp(22px, 3.4vw, 38px); border-radius: 22px; border: 1px solid var(--line-strong); background: linear-gradient(180deg, var(--card-2), var(--card)); box-shadow: var(--shadow); }
+    .caps-t { text-align: center; }
+    .caps-t h3 { margin: 0 0 8px; font-size: clamp(1.6rem, 3.4vw, 2.3rem); color: var(--gold); }
+    .caps-t p { margin: 0 auto 24px; max-width: 620px; color: var(--text-dim); font-size: 1.08rem; }
+    .caps-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .cap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 12px; border-radius: 16px; text-align: center; background: rgba(255,200,90,.07); border: 1px solid var(--line); }
+    .cap > i { font-size: 2.3rem; color: var(--gold); }
+    .cap span { font-weight: 800; font-size: 1.16rem; line-height: 1.3; }
+    .cap em { position: absolute; top: 14px; right: 14px; color: #8fdc7a; font-size: 1.3rem; }
+    .cls-fine { margin: 16px auto 0; text-align: center; color: var(--text-dim); font-size: 1rem; }
+
+    /* ---------- Düğme düzeni ---------- */
+    .hud-phone { max-width: 1000px; margin: 0 auto; padding: clamp(8px, 1.4vw, 16px); border-radius: clamp(22px, 4vw, 44px); background: linear-gradient(160deg, #3a3029, #0d0a07 60%); border: 1px solid var(--line-strong); box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+    .hud-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: clamp(15px, 3vw, 30px); background: #0d0a07; user-select: none; -webkit-user-select: none; }
+    .hud-bg { width: 100%; height: 100%; object-fit: cover; filter: brightness(.68); pointer-events: none; }
+    .hud-hint { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); width: max-content; max-width: 90%; padding: 9px 18px; border-radius: 999px; background: rgba(14,10,7,.82); border: 1px solid var(--line-strong); color: var(--gold); font-weight: 800; font-size: clamp(1rem, 2vw, 1.2rem); text-align: center; pointer-events: none; }
+    .hud-b { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); }
+    .hud-b img { width: 100%; height: 100%; display: block; pointer-events: none; }
+    .hud-b.drag { cursor: grabbing; z-index: 3; }
+    .hud-b::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; }
+    .hud-b.drag::after, .hud-b:focus-visible::after { border-color: var(--gold); }
+    .hud-b:focus-visible { outline: none; }
+    .hud-b.hit::after { border-color: #ff4b3a; background: rgba(255,50,30,.38); }
+    .hud-reset { display: flex; justify-content: center; margin: 18px 0 22px; }
+
+    @media (max-width: 960px) { .cls-grid { grid-template-columns: 1fr; } .cls { flex-direction: row; align-items: center; text-align: left; } .cls > img { width: 42%; height: 190px; padding: 12px 0 12px 8px; } .cls > div { flex: 1; min-width: 0; padding: 16px 10px 16px 14px; } .cls b { padding-left: 23px; font-size: 1.1rem; } .cls b i { width: 23px; margin: 0 0 0 -23px; } .caps-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .hud-stage { aspect-ratio: 4 / 3; } }
+
     /* ---------- Meslekler ---------- */
     .profs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .prof { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); text-align: center; padding: 16px 12px 18px; box-shadow: var(--shadow);
@@ -326,6 +364,19 @@
     .prof img { width: min(100%, 235px); height: auto; margin: 0 auto 8px; display: block; filter: drop-shadow(0 12px 18px rgba(0,0,0,.55)); transition: transform .35s ease; }
     .prof:hover img { transform: translateY(-5px) scale(1.04); }
     .prof span { font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.15rem; }
+
+    .dishes-wrap { margin-top: clamp(32px, 5vw, 56px); }
+    .dishes-h { margin: 0 0 18px; text-align: center; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+    .dishes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .dish { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 18px; background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--line); }
+    .dish img { width: 92px; height: 92px; flex: none; object-fit: contain; }
+    .dish > div { min-width: 0; }
+    .dish h4 { margin: 0 0 8px; font-size: 1.08rem; line-height: 1.3; }
+    .dish ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+    .dish li { display: flex; align-items: baseline; gap: 8px; color: var(--text-dim); font-size: 1rem; line-height: 1.4; }
+    .dish li i { color: #8fdc7a; font-size: .8rem; }
+    @media (max-width: 960px) { .dishes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .dishes { grid-template-columns: 1fr; } }
 
     /* ---------- Taverna ---------- */
     .games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -401,6 +452,8 @@
 <nav class="toc" aria-label="Highlights">
   <a href="#housing" class="reveal"><i class="fas fa-house-chimney"></i><span data-i18n="toc.home">Your Own Home</span></a>
   <a href="#soulstones" class="reveal"><i class="fas fa-gem"></i><span data-i18n="toc.soul">22 Soulstones</span></a>
+  <a href="#classes" class="reveal"><i class="fas fa-chart-simple"></i><span data-i18n="toc.cls">Class Stats</span></a>
+  <a href="#controls" class="reveal"><i class="fas fa-gamepad"></i><span data-i18n="toc.hud">Button Layout</span></a>
   <a href="#dye" class="reveal"><i class="fas fa-palette"></i><span data-i18n="toc.dye">Dye Station</span></a>
   <a href="#costumes" class="reveal"><i class="fas fa-masks-theater"></i><span data-i18n="toc.cos">20 Costumes</span></a>
   <a href="#professions" class="reveal"><i class="fas fa-wheat-awn"></i><span data-i18n="toc.prof">Professions</span></a>
@@ -638,6 +691,66 @@
   </div>
 </section>
 
+<!-- ===== CLASS STATS ===== -->
+<section class="section" id="classes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="cb.eyebrow">Classes</p>
+      <h2 data-i18n="cb.title">Every Class Has Its Own Strength</h2>
+      <p data-i18n="cb.lead">Each class now has its own extra stat, starting at level 1. The heroes you already have get it too.</p>
+    </div>
+    <div class="cls-grid">
+      <div class="cls reveal" style="--g:#ff5a3c"><img src="../../assets/lootruna/patch/0.17.0/cls_warrior.webp" alt="" loading="lazy" width="433" height="560"><div><h3 data-i18n="cb.warrior">Warrior</h3><b><i class="fas fa-arrow-up"></i><span data-i18n="fx.arm">Armor</span></b></div></div>
+      <div class="cls reveal" style="--g:#b26bff"><img src="../../assets/lootruna/patch/0.17.0/cls_ranger.webp" alt="" loading="lazy" width="331" height="560"><div><h3 data-i18n="cb.ranger">Ranger</h3><b><i class="fas fa-arrow-up"></i><span data-i18n="fx.crit">Critical chance</span></b><b><i class="fas fa-arrow-up"></i><span data-i18n="fx.spd">Movement speed</span></b></div></div>
+      <div class="cls reveal" style="--g:#3fe08a"><img src="../../assets/lootruna/patch/0.17.0/cls_mage.webp" alt="" loading="lazy" width="351" height="560"><div><h3 data-i18n="cb.mage">Mage</h3><b><i class="fas fa-arrow-down"></i><span data-i18n="fx.cd">Skill cooldown</span></b></div></div>
+      <div class="cls reveal" style="--g:#ffd77e"><img src="../../assets/lootruna/patch/0.17.0/cls_healer.webp" alt="" loading="lazy" width="341" height="560"><div><h3 data-i18n="cb.healer">Healer</h3><b><i class="fas fa-arrow-up"></i><span data-i18n="fx.hp">Max health</span></b></div></div>
+      <div class="cls reveal" style="--g:#ff4f7b"><img src="../../assets/lootruna/patch/0.17.0/cls_assassin.webp" alt="" loading="lazy" width="371" height="560"><div><h3 data-i18n="cb.assassin">Assassin</h3><b><i class="fas fa-arrow-up"></i><span data-i18n="fx.pen">Armor penetration</span></b></div></div>
+    </div>
+    <div class="caps reveal">
+      <div class="caps-t"><h3 data-i18n="cb.capT">Higher Stat Limits</h3><p data-i18n="cb.capP">These stats can now go higher than before, so more of your gear counts.</p></div>
+      <div class="caps-g">
+        <div class="cap"><i class="fas fa-crosshairs"></i><span data-i18n="st.crit">Critical Chance</span><em class="fas fa-angles-up" aria-hidden="true"></em></div>
+        <div class="cap"><i class="fas fa-bolt"></i><span data-i18n="st.atkspeed">Attack Speed</span><em class="fas fa-angles-up" aria-hidden="true"></em></div>
+        <div class="cap"><i class="fas fa-person-running"></i><span data-i18n="st.movespeed">Movement Speed</span><em class="fas fa-angles-up" aria-hidden="true"></em></div>
+        <div class="cap"><i class="fas fa-hourglass-half"></i><span data-i18n="cb.cd">Cooldown reduction</span><em class="fas fa-angles-up" aria-hidden="true"></em></div>
+      </div>
+    </div>
+    <p class="cls-fine" data-i18n="cb.fine">Class stats do nothing in the Chaos Arena, where everyone fights as equals.</p>
+  </div>
+</section>
+
+<!-- ===== BUTTON LAYOUT ===== -->
+<section class="section alt" id="controls">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="hl.eyebrow">Controls</p>
+      <h2 data-i18n="hl.title">Put Every Button Where You Want It</h2>
+      <p data-i18n="hl.lead">Open Settings, choose Button Layout and drag. Your layout is saved on your device.</p>
+    </div>
+    <div class="hud-phone reveal">
+      <div class="hud-stage" id="hud">
+        <img class="hud-bg" src="../../assets/lootruna/patch/0.17.0/town.webp" alt="" loading="lazy" width="1200" height="675">
+        <span class="hud-hint" data-i18n="hl.hint">Try it: drag the buttons</span>
+        <button type="button" class="hud-b" data-b="joy" aria-label="Try it: drag the buttons" data-i18n-aria="hl.hint"><img src="../../assets/lootruna/patch/0.17.0/btn_joy.webp" alt="" draggable="false"></button>
+        <button type="button" class="hud-b" data-b="attack" aria-label="Try it: drag the buttons" data-i18n-aria="hl.hint"><img src="../../assets/lootruna/patch/0.17.0/btn_attack.webp" alt="" draggable="false"></button>
+        <button type="button" class="hud-b" data-b="s1" aria-label="Try it: drag the buttons" data-i18n-aria="hl.hint"><img src="../../assets/lootruna/patch/0.17.0/btn_s1.webp" alt="" draggable="false"></button>
+        <button type="button" class="hud-b" data-b="s2" aria-label="Try it: drag the buttons" data-i18n-aria="hl.hint"><img src="../../assets/lootruna/patch/0.17.0/btn_s2.webp" alt="" draggable="false"></button>
+        <button type="button" class="hud-b" data-b="s3" aria-label="Try it: drag the buttons" data-i18n-aria="hl.hint"><img src="../../assets/lootruna/patch/0.17.0/btn_s3.webp" alt="" draggable="false"></button>
+        <button type="button" class="hud-b" data-b="dodge" aria-label="Try it: drag the buttons" data-i18n-aria="hl.hint"><img src="../../assets/lootruna/patch/0.17.0/btn_dodge.webp" alt="" draggable="false"></button>
+        <button type="button" class="hud-b" data-b="potion" aria-label="Try it: drag the buttons" data-i18n-aria="hl.hint"><img src="../../assets/lootruna/patch/0.17.0/btn_potion.webp" alt="" draggable="false"></button>
+        <button type="button" class="hud-b" data-b="mount" aria-label="Try it: drag the buttons" data-i18n-aria="hl.hint"><img src="../../assets/lootruna/patch/0.17.0/btn_mount.webp" alt="" draggable="false"></button>
+        <button type="button" class="hud-b" data-b="recall" aria-label="Try it: drag the buttons" data-i18n-aria="hl.hint"><img src="../../assets/lootruna/patch/0.17.0/btn_recall.webp" alt="" draggable="false"></button>
+      </div>
+    </div>
+    <div class="hud-reset"><button type="button" class="chip" id="hudReset"><i class="fas fa-rotate-left"></i> <span data-i18n="hl.reset">Reset</span></button></div>
+    <div class="cards three hud-cards">
+      <div class="card reveal"><i class="ic fas fa-up-down-left-right"></i><p data-i18n="hl.1">Move the joystick, attack, skills, dodge, potion, mount and menu buttons.</p></div>
+      <div class="card reveal"><i class="ic fas fa-mobile-screen"></i><p data-i18n="hl.2">Buttons always stay on the screen. If two overlap, they turn red.</p></div>
+      <div class="card reveal"><i class="ic fas fa-rotate-left"></i><p data-i18n="hl.3">Changed your mind? Reset puts everything back.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== DYE ===== -->
 <section class="section" id="dye">
   <div class="wrap">
@@ -749,6 +862,17 @@
       </ul>
     </div>
   </div>
+  <div class="wrap dishes-wrap">
+    <h3 class="dishes-h reveal" data-i18n="fd.title">Master Dishes</h3>
+    <div class="dishes">
+      <div class="dish reveal"><img src="../../assets/lootruna/patch/0.17.0/food_hero_feast.webp" alt="" loading="lazy" width="192" height="192"><div><h4 data-i18n="fd.1">Hero's Feast</h4><ul><li><i class="fas fa-arrow-up"></i><span data-i18n="fx.dmg">Damage</span></li><li><i class="fas fa-arrow-up"></i><span data-i18n="fx.hp">Max health</span></li><li><i class="fas fa-arrow-up"></i><span data-i18n="fx.arm">Armor</span></li></ul></div></div>
+      <div class="dish reveal"><img src="../../assets/lootruna/patch/0.17.0/food_goldroe_pancakes.webp" alt="" loading="lazy" width="192" height="192"><div><h4 data-i18n="fd.2">Golden Roe Pancakes</h4><ul><li><i class="fas fa-arrow-up"></i><span data-i18n="fx.loot">Item drop chance</span></li><li><i class="fas fa-arrow-up"></i><span data-i18n="fx.xp">Monster EXP</span></li></ul></div></div>
+      <div class="dish reveal"><img src="../../assets/lootruna/patch/0.17.0/food_opal_curry.webp" alt="" loading="lazy" width="192" height="192"><div><h4 data-i18n="fd.3">Opal Catfish Curry</h4><ul><li><i class="fas fa-arrow-up"></i><span data-i18n="fx.dmg">Damage</span></li><li><i class="fas fa-arrow-up"></i><span data-i18n="fx.crit">Critical chance</span></li><li><i class="fas fa-arrow-up"></i><span data-i18n="fx.spd">Movement speed</span></li></ul></div></div>
+      <div class="dish reveal"><img src="../../assets/lootruna/patch/0.17.0/food_starsalt_emberfin.webp" alt="" loading="lazy" width="192" height="192"><div><h4 data-i18n="fd.4">Starsalt Seared Emberfin</h4><ul><li><i class="fas fa-arrow-up"></i><span data-i18n="fx.dmg">Damage</span></li><li><i class="fas fa-arrow-up"></i><span data-i18n="fx.pen">Armor penetration</span></li></ul></div></div>
+      <div class="dish reveal"><img src="../../assets/lootruna/patch/0.17.0/food_dewbloom_soup.webp" alt="" loading="lazy" width="192" height="192"><div><h4 data-i18n="fd.5">Dewbloom Fish Soup</h4><ul><li><i class="fas fa-arrow-up"></i><span data-i18n="fx.dmg">Damage</span></li><li><i class="fas fa-arrow-down"></i><span data-i18n="fx.cd">Skill cooldown</span></li></ul></div></div>
+      <div class="dish reveal"><img src="../../assets/lootruna/patch/0.17.0/food_royal_banquet.webp" alt="" loading="lazy" width="192" height="192"><div><h4 data-i18n="fd.6">Royal Banquet</h4><ul><li><i class="fas fa-arrow-up"></i><span data-i18n="fx.hp">Max health</span></li><li><i class="fas fa-arrow-up"></i><span data-i18n="fx.arm">Armor</span></li></ul></div></div>
+    </div>
+  </div>
 </section>
 
 <!-- ===== TAVERN ===== -->
@@ -779,7 +903,7 @@
       <div class="card reveal"><i class="ic fas fa-bell"></i><h3 data-i18n="qol.2t">Sale notifications</h3><p data-i18n="qol.2p">Your phone tells you when something you listed in the Bazaar is sold.</p></div>
       <div class="card reveal"><i class="ic fas fa-handshake"></i><h3 data-i18n="qol.3t">Safer trades</h3><p data-i18n="qol.3p">The trade window shows full item cards and has its own chat.</p></div>
       <div class="card reveal"><i class="ic fas fa-store"></i><h3 data-i18n="qol.4t">A clearer shop</h3><p data-i18n="qol.4p">A new layout with everything listed in one menu.</p></div>
-      <div class="card reveal"><i class="ic fas fa-up-down-left-right"></i><h3 data-i18n="qol.5t">Your own controls</h3><p data-i18n="qol.5p">Move the on-screen buttons where your thumbs want them, and choose your text size.</p></div>
+      <div class="card reveal"><i class="ic fas fa-text-height"></i><h3 data-i18n="qol.5t">Text size</h3><p data-i18n="qol.5p">Make the text bigger in Settings.</p></div>
       <div class="card reveal"><i class="ic fas fa-eye-slash"></i><h3 data-i18n="qol.6t">Show what you like</h3><p data-i18n="qol.6p">Hide costumes, capes, wings, bracers or fairies one by one, on yourself or on others. Bonuses stay. Settings are now sorted into tabs.</p></div>
       <div class="card reveal"><i class="ic fas fa-shop"></i><h3 data-i18n="qol.7t">A livelier Dawnhold</h3><p data-i18n="qol.7p">New market stalls in the town and villages, a new stable, and places for Cattie and the Dyer.</p></div>
       <div class="card reveal"><i class="ic fas fa-scroll"></i><h3 data-i18n="qol.8t">Scroll of Riches</h3><p data-i18n="qol.8p">For one hour, monsters and bosses drop more gold.</p></div>
@@ -799,8 +923,6 @@
       <div class="list-box reveal">
         <h3><i class="fas fa-scale-balanced"></i><span data-i18n="bal.title">Balance</span></h3>
         <ul>
-          <li data-i18n="bal.1"><b>Class bonuses:</b> Warriors gain armor, Rangers critical chance and speed, Mages shorter cooldowns, Healers health, and Assassins armor penetration.</li>
-          <li data-i18n="bal.2"><b>Bonus limits</b> are <span class="up">higher</span>, so more of your gear counts.</li>
           <li data-i18n="bal.3"><b>Events</b> now give <span class="up">EXP that fits your level</span> when they end.</li>
           <li data-i18n="bal.4"><b>Sunfall Grotto:</b> new level requirements for the three difficulties, and Nightmare bosses are <span class="up">stronger</span>.</li>
           <li data-i18n="bal.5"><b>Rune Storm:</b> when the giant stone falls, the remaining golems rush the players.</li>
@@ -939,6 +1061,42 @@
       socks.forEach(function (b, i) { b.addEventListener('click', function () { set[i] = null; draw(); }); });
       document.addEventListener('pn:lang', function () { draw(); });
       set[0] = $('.stone[data-stone="crit"]'); draw();
+    })();
+
+    /* ---------- Düğme düzeni: oyundaki varsayılan yerler, sürükle / ok tuşları; ekrandan çıkmaz, üst üste binen kızarır ---------- */
+    (function () {
+      var st = $('#hud'), bs = $$('.hud-b', st), W = 0, H = 0, u = 1;
+      var AX = -215, AY = 200;
+      function arc(d, r) { d *= Math.PI / 180; return [AX + Math.cos(d) * r, AY + Math.sin(d) * r]; }
+      var D = { joy: [250, 215, 280], attack: [AX, AY, 240], s1: arc(95, 200).concat(142), s2: arc(140, 200).concat(142), s3: arc(185, 200).concat(142), dodge: arc(50, 195).concat(124), potion: arc(200, 345).concat(110), mount: arc(165, 345).concat(110), recall: arc(130, 345).concat(110) };
+      var it = bs.map(function (b) { return { b: b, d: D[b.dataset.b], f: null }; });
+      function clamp(v, a, z) { return Math.max(a, Math.min(z, v)); }
+      function draw() {
+        it.forEach(function (i) {
+          var s = i.d[2] * u, r = s / 2;
+          i.r = r;
+          i.x = clamp(i.f ? i.f[0] * W : (i.d[0] < 0 ? W : 0) + i.d[0] * u, r + 3, W - r - 3);
+          i.y = clamp(i.f ? i.f[1] * H : H - i.d[1] * u, r + 3, H - r - 3);
+          i.b.style.width = i.b.style.height = s + 'px';
+          i.b.style.transform = 'translate(' + (i.x - r) + 'px,' + (i.y - r) + 'px)';
+        });
+        it.forEach(function (i) { i.b.classList.toggle('hit', it.some(function (o) { return o !== i && Math.hypot(o.x - i.x, o.y - i.y) < (o.r + i.r) * .94; })); });
+      }
+      function size() { W = st.clientWidth; H = st.clientHeight; u = W / (W < 560 ? 1060 : 1500); draw(); }
+      function move(i, x, y) { i.f = [clamp(x, i.r, W - i.r) / W, clamp(y, i.r, H - i.r) / H]; draw(); }
+      it.forEach(function (i) {
+        var on = false, ox = 0, oy = 0;
+        i.b.addEventListener('pointerdown', function (e) { if (e.button) return; on = true; ox = e.clientX - i.x; oy = e.clientY - i.y; i.b.classList.add('drag'); try { i.b.setPointerCapture(e.pointerId); } catch (x) {} });
+        i.b.addEventListener('pointermove', function (e) { if (on) move(i, e.clientX - ox, e.clientY - oy); });
+        ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { i.b.addEventListener(n, function () { on = false; i.b.classList.remove('drag'); }); });
+        i.b.addEventListener('keydown', function (e) {
+          var k = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key];
+          if (k) { e.preventDefault(); move(i, i.x + k[0], i.y + k[1]); }
+        });
+      });
+      $('#hudReset').addEventListener('click', function () { it.forEach(function (i) { i.f = null; }); draw(); });
+      if ('ResizeObserver' in window) new ResizeObserver(size).observe(st); else window.addEventListener('resize', size);
+      size();
     })();
 
     /* ---------- Boyalı / boyasız kaydırıcı ---------- */
